@@ -248,9 +248,10 @@ select.tin{padding:9px 10px}
 #bellBtn{background:var(--ink2);border:1px solid var(--line);padding:6px 9px;cursor:pointer;font-size:14px;position:relative}#bellBtn b{position:absolute;top:-6px;right:-6px;background:var(--foe);color:#fff;font-size:10px;min-width:16px;height:16px;line-height:16px;border-radius:8px;padding:0 3px;font-family:var(--mono)}
 #socBtn{background:var(--ink2);border:1px solid var(--line);padding:6px 10px;cursor:pointer;font-size:13px}
 #socBtn b{color:var(--good);font-family:var(--mono)}
-#fsBtn{background:var(--ink2);border:1px solid var(--line);padding:6px 10px;cursor:pointer;font-size:13px;color:var(--bone);display:flex;align-items:center;gap:6px}
-#fsBtn:hover{border-color:var(--amber);color:var(--amber)}
-#fsBtn svg{width:14px;height:14px}
+#fsBtn,#outBtn{background:var(--ink2);border:1px solid var(--line);padding:6px 10px;cursor:pointer;font-size:13px;color:var(--bone);display:flex;align-items:center;gap:6px}
+#fsBtn:hover,#outBtn:hover{border-color:var(--amber);color:var(--amber)}
+#outBtn.arm{background:#ff4757;border-color:#ff4757;color:#fff}
+#fsBtn svg,#outBtn svg{width:14px;height:14px}
 .lb-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding-top:12px}
 .lb-main.nosoc{grid-template-columns:minmax(0,1fr)}
 @media (max-width:900px){.lb-main{grid-template-columns:minmax(0,1fr)} #social{position:fixed;right:0;top:0;bottom:0;width:min(330px,92vw);z-index:12;background:var(--ink);border-left:1px solid var(--line);padding:12px;padding-top:calc(12px + env(safe-area-inset-top,0px));box-sizing:border-box}}
@@ -726,6 +727,7 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
       <button id="bellBtn" title="알림">🔔<b id="bellN" hidden>0</b></button>
       <button id="socBtn">친구 <b id="socOn">0</b></button>
       <button id="fsBtn" title="전체화면 (단축키 F8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="fsLbl">전체화면</span></button>
+      <button id="outBtn" title="로그아웃"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 4H5v16h9M10 12h10M16.5 8l4 4-4 4"/></svg><span id="outLbl">로그아웃</span></button>
     </div>
   </header>
   <div class="lb-main" id="lbMain">

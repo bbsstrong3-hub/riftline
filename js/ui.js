@@ -41,6 +41,13 @@ function onLoggedIn(){
   $('lgPw').value='';$('lgPw2').value='';$('login').hidden=true;$('lobby').hidden=false;
   applySettings();viewAgent=acc.agent;setTab('home');setCloudStatus();
 }
+// 로그아웃 in the top bar: the first press only arms the button, so nobody drops out by a slip of the finger
+let outArm=0;
+function outLabel(on){$('outBtn').classList.toggle('arm',on);$('outLbl').textContent=on?'한 번 더!':'로그아웃';}
+function askLogout(){if(!acc)return;if(NET.quick||NET.entering){toast('판을 찾는 중이에요. 잠깐 뒤에 눌러 주세요');return;}
+  if(outArm){clearTimeout(outArm);outArm=0;outLabel(false);const n=myNT();logout();toast(n+' 로그아웃했어요 · 기록은 그대로 남아 있어요');return;}
+  clickSfx();outLabel(true);toast('한 번 더 누르면 로그아웃돼요');outArm=setTimeout(()=>{outArm=0;outLabel(false);},3000);}
+$('outBtn').addEventListener('click',askLogout);
 function onLoggedOut(){$('lobby').hidden=true;$('login').hidden=false;lgMode(false);$('lgId').focus();}
 
 /* ---------- lobby frame ---------- */
