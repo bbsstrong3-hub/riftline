@@ -10,8 +10,8 @@ const SKIN_COVER={sf:['saber','breaker','hammer'],celestial:['lance','wasp','ham
 function skinCover(id){const s=SKIN(id);if(s.only)return [s.only];if(SKIN_COVER[id])return SKIN_COVER[id];return WEAPONS.map(w=>w.id);}
 
 // tiers: colour + base price per weapon (melee costs double)
-const TIERS=[null,{n:'일반',c:'#5a9fe2',p:600},{n:'고급',c:'#2fc28a',p:900},{n:'희귀',c:'#d1548e',p:1300},{n:'영웅',c:'#f5955b',p:1800},{n:'전설',c:'#fad663',p:2400}];
-function skinTier(id){if(['voidfire','demon','celestial','champions','chiikawa'].includes(id))return 5;if(['hunter','sf','halloween','holiday','jacko','admin'].includes(id))return 4;
+const TIERS=[null,{n:'일반',c:'#5a9fe2',p:600},{n:'고급',c:'#2fc28a',p:900},{n:'희귀',c:'#d1548e',p:1300},{n:'영웅',c:'#f5955b',p:1800},{n:'전설',c:'#fad663',p:2400},{n:'울트라',c:'#ff4757',p:3000}];   // 울트라: the very top, only the 정찰자 set
+function skinTier(id){if(id==='hunter')return 6;if(['voidfire','demon','celestial','champions','chiikawa'].includes(id))return 5;if(['sf','halloween','holiday','jacko','admin'].includes(id))return 4;
   const p=SKIN(id).price||0;return p<=800?1:p<=1300?2:p<=1800?3:p<=2600?4:5;}
 function wsPrice(id,wid){return TIERS[skinTier(id)].p*(W(wid).melee?2:1);}
 const RC_UP=10;                       // 리프트 결정 per upgrade step
@@ -92,11 +92,12 @@ function startThumbs(){if(!thPoll)thPoll=setInterval(fillThumbs,350);fillThumbs(
 
 /* ---------- store page ---------- */
 let setIdx=0,setTimer=null,shopClock=null;
-function tierTag(id){const t=TIERS[skinTier(id)];return '<span class="tierT" style="--tc:'+t.c+'"><i></i>'+t.n+'</span>';}
+const ulC=id=>id!=='default'&&skinTier(id)===6?' ul':'';
+function tierTag(id){const t=TIERS[skinTier(id)];return '<span class="tierT'+ulC(id)+'" style="--tc:'+t.c+'"><i></i>'+t.n+'</span>';}
 function storeTopHTML(){ensureWS();
   const slides=SETS.map((S,i)=>{const own=S.own(),np=setPrice(S.id),sum=setSum(S.id);const ws=skinCover(S.id).map(w=>W(w).kr).join(' · ');
     const bg=S.card?'<img class="setBg" src="'+cardURL(S.card,720,300)+'" alt="">':'<img class="setBg" src="'+ASSET_BASE+'ck_ban_chii.png" alt="" style="object-fit:contain;background:linear-gradient(135deg,#ffe3f0,#dff0ff)">';
-    return '<div class="setSl" style="--tc:'+TIERS[skinTier(S.id)].c+'">'+bg+'<div class="setIn">'+tierTag(S.id)+'<b>'+S.name+'</b><p>'+ws+' 스킨 (처음부터 Lv.4)'+S.extra.map(x=>' · '+x).join('')+'</p>'+
+    return '<div class="setSl'+ulC(S.id)+'" style="--tc:'+TIERS[skinTier(S.id)].c+'">'+bg+'<div class="setIn">'+tierTag(S.id)+'<b>'+S.name+'</b><p>'+ws+' 스킨 (처음부터 Lv.4)'+S.extra.map(x=>' · '+x).join('')+'</p>'+
       '<div class="setPr"><s>'+sum+'</s><em>-30%</em><strong>'+np+' 코인</strong></div><div class="btns"><button class="sb ghost" data-pv="'+S.id+'">미리보기</button><button class="sb" data-'+S.btn+'="1"'+(own||acc.coins<np?' disabled':'')+'>'+(own?'보유 중':'세트 구매')+'</button></div></div></div>';}).join('');
   const dots=SETS.map((S,i)=>'<button class="setDot'+(i===setIdx?' on':'')+'" data-setgo="'+i+'" aria-label="'+S.name+'"></button>').join('');
   const offers=dailyOffers().map(([id,w])=>{const s=SKIN(id),own=ownsW(id,w),p=wsPrice(id,w);
@@ -158,6 +159,13 @@ renderTop=(function(orig){return function(){try{orig();}catch(e){console.warn('t
 .sgOff{display:none!important}
 .tierT{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--tc);letter-spacing:.04em}
 .tierT i{width:9px;height:9px;transform:rotate(45deg);background:var(--tc);box-shadow:0 0 6px var(--tc)}
+.tierT.ul{align-self:flex-start;padding:2px 10px 2px 8px;border-radius:999px;color:#240a04;font-weight:800;background:linear-gradient(100deg,#ff4757,#ffb347 30%,#fff3cf 50%,#ffb347 70%,#ff4757);background-size:220% 100%;box-shadow:0 0 12px #ff475770;animation:ulSh 3.4s linear infinite}
+.tierT.ul i{width:8px;height:8px;background:#240a04;box-shadow:none}
+@keyframes ulSh{to{background-position:-220% 0}}
+.setSl.ul{box-shadow:inset 0 0 0 1px #ff475799,inset 0 -46px 60px -30px #ff475755}
+.setSl.ul .setIn>b{color:#ffe2b8;text-shadow:0 0 18px #ff4757aa}
+.gunC.ul,#skinList .sk.ul{border-color:#ff475766;border-bottom-color:var(--tc);box-shadow:0 0 16px #ff475738}
+@media (prefers-reduced-motion:reduce){.tierT.ul{animation:none}}
 .setCar{position:relative;overflow:hidden;border-radius:14px;margin-bottom:18px;border:1px solid #ffffff18;background:#0c1118}
 .setTrack{display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .setSl{min-width:100%;position:relative;height:230px;display:flex;align-items:flex-end}
@@ -285,7 +293,7 @@ let collOpen=false,collCat='all';
 const collGuns=()=>WEAPONS.filter(w=>!w.temp||(acc.agents.includes('jack')&&w.id!=='kunaix'));
 const ownCount=w=>SKINS.filter(s=>s.id!=='default'&&skinCover(s.id).includes(w)&&ownsW(s.id,w)).length;
 function gunCard(w){const id=skinFor(w.id),lv=wmLevel(acc.wm[w.id]||0),n=ownCount(w.id);
-  return '<button class="gunC" data-gun="'+w.id+'" style="--tc:'+(id==='default'?'#56616c':TIERS[skinTier(id)].c)+'">'+thImg(w.id,id)+'<b>'+w.name+'</b><small>'+SKIN(id).name+'</small><em>'+(n?'스킨 '+n+'개':'스킨 없음')+(lv?' · 숙련 '+lv:'')+'</em></button>';}
+  return '<button class="gunC'+ulC(id)+'" data-gun="'+w.id+'" style="--tc:'+(id==='default'?'#56616c':TIERS[skinTier(id)].c)+'">'+thImg(w.id,id)+'<b>'+w.name+'</b><small>'+SKIN(id).name+'</small><em>'+(n?'스킨 '+n+'개':'스킨 없음')+(lv?' · 숙련 '+lv:'')+'</em></button>';}
 function renderArmory(box){const g=collGuns(),cats=GUN_CATS.filter(c=>g.some(w=>gunCat(w)===c.k));
   box.innerHTML='<div class="catBar">'+[{k:'all',n:'전체'}].concat(cats).map(c=>'<button data-cat="'+c.k+'" class="'+(collCat===c.k?'on':'')+'">'+c.n+'</button>').join('')+'</div><div class="arm">'+
     cats.filter(c=>collCat==='all'||collCat===c.k).map(c=>'<section><h4>'+c.n+'</h4><div class="gunG">'+g.filter(w=>gunCat(w)===c.k).map(gunCard).join('')+'</div></section>').join('')+'</div>';}
@@ -298,7 +306,8 @@ renderColl=(function(o){return function(){
   o.apply(this,arguments);if(!det)return;
   const c=gunCat(W(collW));
   $('gunBar').innerHTML='<button class="sb ghost" data-back="1">← 모든 총</button>'+collGuns().filter(w=>gunCat(w)===c).map(w=>'<button data-gun="'+w.id+'" class="gChip'+(w.id===collW?' on':'')+'">'+w.name+'</button>').join('');
-  const L=$('skinList');L.querySelectorAll('.sk').forEach(b=>{const id=b.dataset.s,sw=b.querySelector('.sw');if(sw)sw.outerHTML=thImg(collW,id);if(id!=='default'){b.style.setProperty('--tc',TIERS[skinTier(id)].c);b.querySelector('div').insertAdjacentHTML('afterbegin',tierTag(id));}});
+  const L=$('skinList');L.querySelectorAll('.sk').forEach(b=>{const id=b.dataset.s,sw=b.querySelector('.sw');if(sw)sw.outerHTML=thImg(collW,id);if(id!=='default'){b.style.setProperty('--tc',TIERS[skinTier(id)].c);if(ulC(id))b.classList.add('ul');b.querySelector('div').insertAdjacentHTML('afterbegin',tierTag(id));}});
+  const u=L.querySelector('.sk.ul');if(u)L.prepend(u);             // the top grade right after it
   const d=L.querySelector('[data-s=default]');if(d)L.prepend(d);   // the basic gun is always first
   startThumbs();};})(renderColl);
 function openGun(w){collW=w;pvSkin=null;pvLv=0;collOpen=true;clickSfx();renderColl();tab_up('tab-coll');}
