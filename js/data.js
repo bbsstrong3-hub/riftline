@@ -1,5 +1,6 @@
 'use strict';
 /* ================= RIFTLINE DATA ================= */
+const SITE_URL='https://bbsstrong3-hub.github.io/riftline/';   // the open server's own address: inside Claude, 「플레이」 leads there
 const ROUND_TIME=100, BUY_TIME=15, CORE_TIME=45, PLANT_TIME=3.5, DEFUSE_TIME=7, CR_MAX=9000, ULT_COST=6;
 
 const MODES={

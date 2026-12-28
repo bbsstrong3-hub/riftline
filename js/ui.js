@@ -124,7 +124,7 @@ $('agentChip').addEventListener('click',()=>setTab('agents'));
 $('playBtn').addEventListener('click',()=>{
   initAudio();
   if(NET.party){netStart();return;}
-  const w=playOnline();if(w==='here')goPlay();else if(w==='site'){clickSfx();const a=document.createElement('a');a.href=siteURL();a.target='_blank';a.rel='noopener';a.click();}else playSolo();
+  const w=playOnline();if(w==='here')goPlay();else if(w==='site'){clickSfx();const a=document.createElement('a');a.href=siteURL();a.target='_blank';a.rel='noopener';a.style.display='none';document.body.append(a);a.click();a.remove();}else playSolo();
 });
 async function goPlay(){ // the online server answers within a second or two; when it can't be reached at all, nobody is kept waiting for it
   if(goT||NET.quick)return;goT=1;clickSfx();renderPlay();const gone=()=>!acc||!!M||!!NET.party;
@@ -320,7 +320,7 @@ function onlineEntered(made,m){toast(!made?(m?MODES[m].name+' 판에 사람이 �
 let wayWas=null; // Claude's room answers a moment after the home screen is drawn: draw the choices again then
 function renderOnline(){const b=$('onBox');if(!b||!acc||curTab!=='home')return;renderPlay();if(NET.party){b.hidden=true;return;}
   const w=onlineWay(),was=wayWas;wayWas=w;if(was!=null&&was!==w&&!$('modeList').hidden){renderHome();return;}let h='';
-  if(w==='site')h='<div class="onl-h"><b>🌐 온라인</b><span class="note">「플레이」를 누르면 누구나 들어와서 만나는 온라인 서버가 새 창에서 열려요. 계정은 거기서 새로 만들어요.</span></div>';
+  if(w==='site')h='<div class="onl-h"><b>🌐 온라인</b><span class="note">「플레이」를 누르면 누구나 들어와서 만나는 온라인 서버가 새 창에서 열려요. 계정은 거기서 새로 만들어요.</span></div><div class="row"><a class="sb" href="'+esc(siteURL())+'" target="_blank" rel="noopener">온라인 서버로 가기 ↗</a><button class="sb ghost" id="onShare">🔗 친구한테 보낼 주소 복사</button></div>';
   else if(w!=='here'){if(window.claude)h='<div class="onl-h"><b>🌐 온라인</b></div>'+(acc.admin?'<div class="row"><button class="sb ghost" id="onSite">🌐 온라인 서버 만들기</button><span class="note">Claude 안에서는 초대받은 사람끼리만 만나요. 사이트로 올리면 그 주소에 들어온 사람 모두가 한 서버에서 만나고, 음성도 돼요.</span></div>':'<p class="note">Claude 안에서는 초대받은 사람끼리만 만날 수 있어요. 누구나 만나는 온라인 서버는 사이트 버전 주소에서 열려요. 게임 주인에게 주소를 물어보세요.</p>');}
   else{const n=onlineList().length+1,R=openRooms().slice(0,4);
     h='<div class="onl-h"><b>🌐 온라인</b><span class="onl-n"><i class="dot'+(NET.online?' on':'')+'"></i>'+(NET.online?'지금 '+n+'명 접속 중':'온라인 서버에 연결하는 중…')+'</span>'+(P2()&&location.protocol==='https:'?'<button class="sb ghost" id="onShare">🔗 친구한테 보낼 주소 복사</button>':'')+'</div>';
@@ -330,7 +330,7 @@ function renderOnline(){const b=$('onBox');if(!b||!acc||curTab!=='home')return;r
   b.hidden=!h;if(b._h!==h){b._h=h;b.innerHTML=h;}}
 $('onBox').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;initAudio();
   if(b.dataset.oj){await netQuick(null,{code:b.dataset.oj});return;}
-  if(b.id==='onShare'){clickSfx();const u=location.origin+location.pathname,ok=()=>toast('주소를 복사했어요. 친구한테 붙여넣어 보내세요!');try{navigator.clipboard.writeText(u).then(ok,()=>copyText(u));}catch(err){copyText(u);}return;}
+  if(b.id==='onShare'){clickSfx();const u=siteURL()||location.origin+location.pathname,ok=()=>toast('주소를 복사했어요. 친구한테 붙여넣어 보내세요!');try{navigator.clipboard.writeText(u).then(ok,()=>copyText(u));}catch(err){copyText(u);}return;}
   if(b.id==='onSite'){storePg='code';setTab('store');const d=$('siteDl');if(d)d.scrollIntoView({block:'center'});}});
 // called twice a second by net.js
 function onlineTick(){
