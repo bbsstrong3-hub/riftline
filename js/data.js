@@ -72,7 +72,7 @@ const SKINS=[
   {id:'celestial',name:'천공',price:0,bundle:true,full:true,body:0x0e0c18,dark:0x05040a,mid:0x1e1a34,accent:0xe8c46a,glow:true,anim:true,blade:0xbfd4ff,bladeGlow:true,tracer:0xe8d6a0,flash:0xfff2c8,snd:[1.15,.9],ping:1319,
     desc:'천공 세트 스킨. LANCE는 특이점 반달, WASP는 하늘빛 천공 소총, HAMMER는 천공의 리볼버로 바뀌어요. 별자리 무늬를 따라 금빛 별빛이 흘러요.',feat:['천공 무기 3종 모델','별빛 궤적·총구 화염','별자리 킬 배너·킬 사운드','별이 쏟아지는 처치 효과','마무리 연출']},
   {id:'hunter',name:'정찰자',price:0,bundle:true,full:true,body:0x1a1c1e,dark:0x0a0b0c,mid:0x2c3034,accent:0xff8a2a,glow:true,anim:true,blade:0xff8a2a,bladeGlow:true,tracer:0xffa040,flash:0xffd080,snd:[.75,1.25],ping:523,
-    desc:'정찰자 세트 스킨. VIPER는 중화기 포대 UNIT-01, HAMMER는 소음기·도트 조준경·전술 라이트를 단 정찰자 권총으로 바뀌어요.',feat:['VIPER·HAMMER 정찰자 모델','주황 예광탄·총구 화염','정찰자 킬 배너·킬 사운드','처치 효과·마무리 연출','처음부터 Lv.4']},
+    desc:'정찰자 세트 스킨. VIPER는 중화기 포대 UNIT-01, HAMMER는 소음기·도트 조준경·전술 라이트를 단 권총, WRAITH는 정찰자 소음 돌격소총, 칼은 진짜로 접히고 펴지는 발리송으로 바뀌어요. 발리송은 살펴보기를 누를 때마다 다른 트릭을 해요.',feat:['VIPER·HAMMER·WRAITH·발리송 모델 4종','발리송 트릭 3종 · 꺼내기 2종 · 전용 베기','주황 예광탄·총구 화염','정찰자 킬 배너·킬 사운드','처치 효과·마무리 연출','처음부터 Lv.4']},
   {id:'gilded',name:'황금 의식',price:2800,body:0xd4a537,dark:0x6e5112,mid:0xb88d24,accent:0xfff1b0,glow:true,blade:0xffd770,tracer:0xffe08a,flash:0xfff1b0,snd:[1,1],
     desc:'소용돌이 무늬를 새긴 순금 총과 붉은 보석. 처치하면 적이 황금으로 굳었다가 금화로 터져요.',feat:['순금 세공 몸체 · 붉은 보석','금빛 궤적 · 금화 불꽃','황금으로 굳는 처치 연출','마무리: 황금 왕관과 금화 분수']},
   {id:'dragon',name:'청룡',price:3400,body:0x0f3d34,dark:0x082520,mid:0x1d6b58,accent:0x6effc8,glow:true,anim:true,blade:0x6effc8,bladeGlow:true,tracer:0x6effc8,flash:0x9fffe0,snd:[.8,1.2],

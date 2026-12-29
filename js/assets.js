@@ -26,6 +26,7 @@ const GUNVIS={
   qst:{k:'gun_m_sting',muzzle:[0,.05,-.2],sight:[0,.09,0],mag:[0,-.03,0],hands:null},qrk:{k:'gun_m_rake',muzzle:[0,.08,-.6],sight:[0,.12,-.1],mag:[0,-.02,-.1],hands:null},
   qks:{k:'gun_m_kestrel',muzzle:[0,.08,-.7],sight:[0,.14,-.1],mag:[0,-.02,-.1],hands:null},hwr2:{k:'gun_m_hwraith',muzzle:[0,.07,-.62],sight:[0,.15,-.02],mag:[0,-.04,-.1],hands:null},qwr:{k:'gun_m_wraith',muzzle:[0,.07,-.62],sight:[0,.15,-.02],mag:[0,-.04,-.1],hands:null},qcl:{k:'gun_m_coil',muzzle:[0,.08,-.6],sight:[0,.13,-.1],mag:[0,-.02,-.1],hands:null},
   scp:{k:'gun_sc_pistol',muzzle:[0,.06,-.3],sight:[0,.11,0],mag:[0,-.03,.02],hands:null},
+  bali:{k:'gun_bali',muzzle:[0,0,-.21],sight:[0,.1,0],mag:[0,0,0],hands:{right:{pos:[.025,.085,.035],fingers:[0,-.96,-.29],thumb:[0,.29,-.96],curl:[70,72,76,80],thumbCurl:[10,20,20],thumbFold:30}}},
   hnl:{k:'gun_hn_lmg',muzzle:[0,.1,-.7],sight:[0,.16,-.1],mag:[0,-.01,-.1],hands:null},
   cls:{k:'gun_cl_smg',muzzle:[0,.1,-.5],sight:[0,.15,-.1],mag:[0,-.01,-.1],hands:null},
   clv:{k:'gun_cl_revolver',muzzle:[0,.06,-.2],sight:[0,.1,0],mag:[0,-.03,.02],hands:null},
@@ -86,7 +87,7 @@ const WVIS={kunaix:{v:'kunai'},pike:{v:'pistol'},dart:{v:'uzi'},hammer:{v:'pisto
   saber:{v:'m4'},sparrow:{v:'m4',scope:1,s:1.04},lance:{v:'ak'},wraith:{v:'qwr'},viper:{v:'ak',drum:1,bipod:1,s:1.08},longbow:{v:'sniper'},knife:{v:'knife'},twin:{v:'blaster'},pumpkin:{v:'hwl'},slinger:{v:'hwsl'}};
 const wvis=wid=>WVIS[wid]||WVIS.lance;
 // skins that swap the whole model for some weapons
-const SKIN_MODEL={champions:{lance:'champ',knife:'karambit'},halloween:{pike:'hwp',hammer:'hwh',lance:'hwr',longbow:'hws',knife:'hwk'},jacko:{hammer:'hwsl',breaker:'hwl'},chiikawa:{lance:'ckr',pike:'ckp',knife:'ckg'},holiday:{lance:'xmr',longbow:'xms',knife:'xmk'},voidfire:{lance:'vfr'},demon:{knife:'kunai'},sf:{saber:'sfr',breaker:'sfs',hammer:'sfp'},celestial:{lance:'clr',hammer:'clv',wasp:'cls'},hunter:{viper:'hnl',hammer:'scp',wraith:'hwr2'}};
+const SKIN_MODEL={champions:{lance:'champ',knife:'karambit'},halloween:{pike:'hwp',hammer:'hwh',lance:'hwr',longbow:'hws',knife:'hwk'},jacko:{hammer:'hwsl',breaker:'hwl'},chiikawa:{lance:'ckr',pike:'ckp',knife:'ckg'},holiday:{lance:'xmr',longbow:'xms',knife:'xmk'},voidfire:{lance:'vfr'},demon:{knife:'kunai'},sf:{saber:'sfr',breaker:'sfs',hammer:'sfp'},celestial:{lance:'clr',hammer:'clv',wasp:'cls'},hunter:{viper:'hnl',hammer:'scp',wraith:'hwr2',knife:'bali'}};
 const skinModelKey=(wid,skinId)=>{const o=SKIN_MODEL[skinId]&&SKIN_MODEL[skinId][wid];return o?GUNVIS[o].k:null;};
 function wvisFor(wid,skinId){const k=skinModelKey(wid,skinId);if(k){if(PREP[k])return {v:SKIN_MODEL[skinId][wid],own:1};loadAsset(k);}return wvis(wid);}
 const skinModelReady=(wid,skinId)=>{const k=skinModelKey(wid,skinId);return !k||!!PREP[k];};
@@ -113,6 +114,7 @@ function loadAsset(k){
   ASSETS.prog.total++;
   const p=(RLA[k]?Promise.resolve():loadScriptP(ASSET_BASE+k+'.js')).then(()=>new Promise((res,rej)=>{
     const d=RLA[k];if(!d)return rej(new Error('no data '+k));
+    if(d.json.bali){baliDecode(d.json,d.b64).then(sc=>{const g={scene:sc};delete RLA[k];ASSETS.gltf[k]=g;prepAsset(k,g);ASSETS.prog.done++;res(g);},rej);return;}
     const L=new THREE.GLTFLoader();L.parse(glbFrom(d.json,d.b64),ASSET_BASE,g=>{delete RLA[k];ASSETS.gltf[k]=g;prepAsset(k,g);ASSETS.prog.done++;res(g);},e=>rej(e));
   })).catch(e=>{ASSETS.failed[k]=String(e);ASSETS.prog.done++;console.warn('asset failed',k,e);return null;});
   ASSETS.pending[k]=p;return p;
@@ -136,7 +138,7 @@ function gunKeys(list){return [...new Set(list.map(w=>gunvis(w).k))];}
 // the 14 remade agents use the same skeleton as VEGA now, so they play set 'a'
 const BIPED_KEYS=new Set(['ch_ember','ch_bastion','ch_warden','ch_sable','ch_sentry','ch_raven']);
 const MIX_KEYS=new Set(['ch_kr2']);
-const ALL_GUN_KEYS=[...new Set(Object.values(GUNVIS).map(g=>g.k))].filter(k=>k!=='gun_champ'&&k!=='gun_karambit'&&!k.startsWith('gun_hw_')&&!k.startsWith('gun_ck_')&&!k.startsWith('gun_xm_')&&!k.startsWith('gun_vf_')&&!k.startsWith('gun_jp_')&&!k.startsWith('gun_sf_')&&!k.startsWith('gun_cl_')&&!k.startsWith('gun_hn_')&&!k.startsWith('gun_sc_'));
+const ALL_GUN_KEYS=[...new Set(Object.values(GUNVIS).map(g=>g.k))].filter(k=>k!=='gun_champ'&&k!=='gun_karambit'&&!k.startsWith('gun_hw_')&&!k.startsWith('gun_ck_')&&!k.startsWith('gun_xm_')&&!k.startsWith('gun_vf_')&&!k.startsWith('gun_jp_')&&!k.startsWith('gun_sf_')&&!k.startsWith('gun_cl_')&&!k.startsWith('gun_hn_')&&!k.startsWith('gun_sc_')&&k!=='gun_bali');
 
 /* ---------- animations ---------- */
 let ANIM=null,ANIM_B=null,ANIM_C=null,ANIM_D=null;
@@ -251,7 +253,7 @@ function prepAsset(k,g){
 // moving parts besides the magazine, cut out of the model the same way: a pistol's slide, a rifle's bolt cover at the ejection port,
 // a pistol-grip magazine; plus where spent casings leave the gun (P.port)
 function splitParts(sc,k,P){
-  if(/knife|glove|karambit|kunai|launcher|blaster|slinger/.test(k))return;
+  if(/knife|glove|karambit|kunai|bali|launcher|blaster|slinger/.test(k))return;
   const gv=Object.values(GUNVIS).find(x=>x.k===k);if(!gv||!gv.muzzle)return;
   sc.updateMatrixWorld(true);const box=P.box;const my=gv.muzzle[1];
   const pistolish=/pistol/.test(k),revolver=/hammer/.test(k);const gz=(HWN[k]&&!HWN[k].p)?.10:0;
@@ -283,7 +285,7 @@ function splitParts(sc,k,P){
   }
 }
 function splitMag(sc,k,P){
-  if(/knife|glove|karambit|kunai|pistol|hammer|slinger|blaster|launcher|shotgun|ck_pistol|gun_uzi/.test(k))return;
+  if(/knife|glove|karambit|kunai|bali|pistol|hammer|slinger|blaster|launcher|shotgun|ck_pistol|gun_uzi/.test(k))return;
   sc.updateMatrixWorld(true);
   const box=P.box,L=box.max.z-box.min.z;if(L<.25)return;
   const NB=60,z0=box.min.z,dz=L/NB,minY=new Array(NB).fill(Infinity);
@@ -504,7 +506,7 @@ function buildGun(wid,skinId,forVM,lv){
   addSkinDeco(g,sk,{knife:gv===GUNVIS.knife,len,top,bz,mz:muzzle.z,accMats,spin,embers,forVM});
   if(forVM)g.traverse(o=>{if(o.isMesh){o.frustumCulled=false;}});
   const _gl=g.userData._glove,_gll=g.userData._gloveLen;g.userData={gloveObj:_gl||null,gloveLen:_gll||0,vis:wv.v,real:true,muzzle:muzzle.z,muzzleV:muzzle,sightV:sight,adsV:gv.adsSight?AV().fromArray(gv.adsSight).multiplyScalar(s):null,hands:gv.hands,scaleK:s,portV:P.port?P.port.clone().multiplyScalar(s):null,accMats,anim:!!sk.anim,spin,embers,top,bz,len,fore:-.3,type:W(wid).type,magV:AV().fromArray(gv.mag).multiplyScalar(s)};
-  if(sk.id==='hunter'&&lv>=2&&!gv.glove&&gv!==GUNVIS.knife)try{addScoutFx(g,inner,muzzle,forVM);}catch(e){console.warn('scout fx',e);}
+  if(sk.id==='hunter'&&lv>=2&&!gv.glove&&gv!==GUNVIS.knife&&gv!==GUNVIS.bali)try{addScoutFx(g,inner,muzzle,forVM);}catch(e){console.warn('scout fx',e);}
   return g;
 }
 // 정찰자 Lv.2: a teal scan band sweeps down the gun every ~2.4 s (with a faint rim glow and scanlines), and each shot fires a radar ring from the muzzle
@@ -1035,7 +1037,7 @@ function poseVMArms(gun,opt){
   const down=AV(0,-1,0).applyQuaternion(camQ),right=AV(1,0,0).applyQuaternion(camQ),back=AV(0,0,1).applyQuaternion(camQ);
   const stock=vmA.stockPalm||{};
   const rHd=hands.right?handAdj(hands.right,VMF.r,VMF.rt):null;let lh=hands.left;const lHd=lh?handAdj(lh,VMF.l,VMF.lt):null;
-  const tgt=(hd,H,st)=>{if(typeof NOFIX!=='undefined'&&NOFIX)st=null;gun.updateMatrixWorld(true);const T=gun.localToWorld(AV().fromArray(hd.pos).multiplyScalar(sk));const f=palmFix(H,st,gun.getWorldQuaternion(AQ()),hd);if(f)T.add(f);return T;};
+  const tgt=(hd,H,st)=>{if(opt&&opt.raw||typeof NOFIX!=='undefined'&&NOFIX)st=null;gun.updateMatrixWorld(true);const T=gun.localToWorld(AV().fromArray(hd.pos).multiplyScalar(sk));const f=palmFix(H,st,gun.getWorldQuaternion(AQ()),hd);if(f)T.add(f);return T;};
   if(tp!=='knife'){ // guns: the original arm layout (elbows down and out), only the hands are fitted onto the grips;
     // an agent with shorter arms gets its shoulders nudged forward just enough to reach, instead of a gun floating in front of the hands
     const useL2=lHd&&B.UpperArmL&&!(opt&&opt.leftTarget);

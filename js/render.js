@@ -769,10 +769,10 @@ function renderPreview(dt,wid,sid){
   const key=wid+'|'+sid+'|'+(typeof pvLv!=='undefined'?pvLv:0);
   const real=haveGun(wid),smr=skinModelReady(wid,sid);
   if(key+real+smr!==pvKey){pvKey=key+real+smr;disposeObj(pvGun);const t=W(wid).type;
-    if(real){pvGun=new THREE.Group();const g=buildGun(wid,sid,false,typeof pvLv!=='undefined'&&pvLv?pvLv:Math.max(1,skinLv(sid,wid)));const b=new THREE.Box3().setFromObject(g);const c=b.getCenter(new THREE.Vector3());g.position.sub(c);pvGun.add(g);const L=Math.max(.2,b.getSize(new THREE.Vector3()).z);pvGun.scale.setScalar(1.15/L);pvGun.userData=g.userData;}
+    if(real){pvGun=new THREE.Group();const g=buildGun(wid,sid,false,typeof pvLv!=='undefined'&&pvLv?pvLv:Math.max(1,skinLv(sid,wid)));const b=new THREE.Box3().setFromObject(g);const c=b.getCenter(new THREE.Vector3());g.position.sub(c);pvGun.add(g);const L=Math.max(.2,b.getSize(new THREE.Vector3()).z);pvGun.scale.setScalar((g.userData.vis==='bali'?1.22:1.15)/L);pvGun.userData=g.userData;}
     else{pvGun=gunModel(wid,sid,false);pvGun.scale.setScalar(t==='pistol'||t==='revolver'||t==='knife'?2.6:1.7);}
     pvScene.add(pvGun);}
-  pvRot+=dt*.6;pvGun.rotation.set(.15,Math.PI/2+Math.sin(pvRot)*.6,0);
+  pvRot+=dt*.6;pvGun.rotation.set(.15,Math.PI/2+Math.sin(pvRot)*.6,0);if(pvGun.userData.vis==='bali')baliShow(pvGun,dt);
   animGun(pvGun,performance.now()/1000);
   pvR.render(pvScene,pvCam);
 }

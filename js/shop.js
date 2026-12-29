@@ -5,7 +5,7 @@
    Anything still granted the old way (sets, codes, admin) is converted once by ensureWS() into its weapons. */
 
 const SHOP_W=['pike','dart','hammer','sting','wasp','breaker','rake','saber','sparrow','kestrel','lance','wraith','viper','longbow','coil','knife'];
-const SKIN_COVER={sf:['saber','breaker','hammer'],celestial:['lance','wasp','hammer'],hunter:['viper','hammer','wraith'],champions:['lance','knife'],
+const SKIN_COVER={sf:['saber','breaker','hammer'],celestial:['lance','wasp','hammer'],hunter:['viper','hammer','wraith','knife'],champions:['lance','knife'],
   halloween:['pike','hammer','lance','longbow','knife'],holiday:['lance','longbow','knife'],chiikawa:['lance','pike','knife'],jacko:['hammer','breaker']};
 function skinCover(id){const s=SKIN(id);if(s.only)return [s.only];if(SKIN_COVER[id])return SKIN_COVER[id];return WEAPONS.map(w=>w.id);}
 
@@ -233,7 +233,7 @@ function startSkinDemo(sid,wid,lv){
   }catch(err){console.warn('demo',err);try{toLobby();}catch(_){}demoOverlay(false);}
 }
 function demoReset(){const D=M.demo,me=M.me;D.t=0;D.phase='draw';D.tg=null;D.fin=false;D.endT=0;D.onT=0;D.last=null;
-  placeAt(me,DEMO_SPOT.me[0],DEMO_SPOT.me[1]);me.yaw=yawTo(me.x,me.z,-17,-10)+.35;me.pitch=-.04;me.alive=true;me.hp=MHP(me);me.scoped=false;me.inspectT=0;me.nextShot=0;me.reloadT=0;
+  placeAt(me,DEMO_SPOT.me[0],DEMO_SPOT.me[1]);me.yaw=yawTo(me.x,me.z,-17,-10)+.35;me.pitch=-.04;me.alive=true;me.hp=MHP(me);me.scoped=false;me.inspectT=0;me.nextShot=0;me.reloadT=0;me._kOn=false;
   M.ents.forEach(f=>{if(!f.demoChar)return;reviveEnt(f);f.spawnProtT=-99;f.deathT=99;f.x=f.bx;f.z=f.bz;f.y=0;});
   if(typeof KS!=='undefined'){KS.round=M.round;KS.kills=0;KS.streak=0;}
   try{vmKey=null;}catch(_){}refreshMyVM();demoOverlay(true);}
@@ -247,8 +247,8 @@ function demoMe(dt){
   let ix=0,iz=0,fire=false;
   if(!D.realOk&&D.vmOk&&demoGunReady(D)){D.realOk=true;try{vmKey=null;}catch(_){}refreshMyVM();}
   if(D.phase==='draw'){if(!D.vmOk){if(demoGunReady(D)||D.t>12){D.vmOk=true;D.realOk=demoGunReady(D);try{vmKey=null;}catch(_){}refreshMyVM();D.t=0;}else D.t=Math.min(D.t,.1);}
-  else if(D.t>.55){D.phase='insp';D.pt=D.t;try{doInspect(e);}catch(_){e.inspectT=2;}}}
-  else if(D.phase==='insp'){if(D.t-D.pt>2.15){e.inspectT=0;D.phase='fight';D.pt=D.t;}}
+  else if(D.t>(baliOn()?1.2:.55)){D.phase='insp';D.pt=D.t;try{doInspect(e);}catch(_){e.inspectT=2;}}}
+  else if(D.phase==='insp'){if(D.t-D.pt>(baliOn()?4.5:2.15)){e.inspectT=0;D.phase='fight';D.pt=D.t;}}
   else if(D.phase==='fight'){
     if(!D.tg||!D.tg.alive){if(D.tg&&!D.tg.alive){D.last=D.tg;D.tg=null;D.wait=D.t+.5;}
       if(!D.tg&&D.t>=(D.wait||0)){D.tg=M.ents.find(f=>f.demoChar&&f.alive)||null;D.onT=0;if(!D.tg){D.phase='end';D.endT=D.t+(D.lv>=4?4.6:2.4);

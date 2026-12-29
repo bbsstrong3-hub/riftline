@@ -101,7 +101,7 @@ function radioStatic(){if(!AC)return;const t0=AC.currentTime,out=AC.createGain()
   for(let k=0;k<9;k++){const a=t0+.3+k*.11;vg.gain.setValueAtTime(.04+Math.random()*.05,a);v.frequency.setValueAtTime(110+Math.random()*90,a);vg.gain.setValueAtTime(0,a+.07);}
   setTimeout(()=>{try{out.disconnect();}catch(e){}},2200);}
 function doInspect(me){
-  if(!me||!me.alive||me.scoped)return;me.inspectT=2;const isk=skinFor(curWidOf(me));initAudio();
+  if(!me||!me.alive||me.scoped)return;if(baliOn()&&W(curWidOf(me)).melee){initAudio();baliInspect(me);return;}me.inspectT=2;const isk=skinFor(curWidOf(me));initAudio();
   const go=()=>{if(isk==='sf'&&curWidOf(me)==='breaker'){radioStatic();return;}if(isk==='chiikawa'){if(performance.now()<CKS.until){stopCkSong();}else playCkSong(1);return;}if(isk==='champions')playAnthem(1,true);else if(acc&&acc.skins&&acc.skins.includes('champions')&&!(isk==='halloween'||me.agent==='jack'))toast('챔피언스 스킨을 낀 무기(LANCE·칼)를 들고 살펴보기를 누르면 노래가 나와요');else if(isk==='holiday'){if(M.now>(me._tot||-99)){me._tot=M.now+2;[1319,1568,1319,1976,1568,2637].forEach((f,i)=>setTimeout(()=>{tone(f,.45,.06,'triangle');tone(f*2,.2,.02,'sine');},i*150));}}else if(isk==='halloween'||me.agent==='jack'){if(M.now>(me._tot||-99)){me._tot=M.now+2.2;trickOrTreat(1);}}};
   if(AC&&AC.state==='suspended')AC.resume().then(go,go);else go();
 }
@@ -257,7 +257,8 @@ function updateVMPose(dt){
       VMF.r=[trg*26+fid(0)*(1-trg)-rk*12+sw-14*regrip(4.6,0,0)*(1-trg),fid(1.7)-rk*8+sw-16*regrip(4.6,0,1),fid(2.9)-rk*6+sw-16*regrip(4.6,0,2),fid(4.1)-rk*6+sw-18*regrip(4.6,0,3)];VMF.rt=-rk*6-8*regrip(4.6,0,0);if(w.melee&&e._kFing){VMF.r=VMF.r.map((v,i)=>v+e._kFing[i]);VMF.rt+=e._kTh;}
       if(w.melee&&e._ktap&&e.swingT<=0){const u=(t*1.6)%3;if(u<1){VMF.r[0]+=Math.max(0,Math.sin(u*PI_*4))*-30;VMF.r[1]+=Math.max(0,Math.sin(u*PI_*4-1.2))*-20;}}
       const sq=(e.kick||0)*9;VMF.l=[0,1,2,3].map(i=>sq+fid(.6+i*1.5)-15*regrip(5.3,2.1,i));VMF.lt=sq*.5;}
-    poseVMArms(w.melee&&e._kProxy?vmKP:vmRGun,{follow:[vmRGun],clampFollow:(e._kAir||e._kRing)?[vmKP]:[vmRGun],twist:w.melee&&vmRGun.userData.type==='knife'?(e._ktw||0):undefined,leftTarget:lt,leftHold:!!lt&&e.reloadT>0,dual:!!vmLGun||!!vmKnifeL,leftGun:kL,leftHand:kL?Object.assign({},kL.userData.hands.right,{thumbFold:0}):null});
+    const armO={follow:[vmRGun],clampFollow:(e._kAir||e._kRing)?[vmKP]:[vmRGun],twist:w.melee&&vmRGun.userData.type==='knife'?(e._ktw||0):undefined,leftTarget:lt,leftHold:!!lt&&e.reloadT>0,dual:!!vmLGun||!!vmKnifeL,leftGun:kL,leftHand:kL?Object.assign({},kL.userData.hands.right,{thumbFold:0}):null};
+    poseVMArms(w.melee&&e._kProxy?vmKP:vmRGun,armO);if(w.melee&&baliOn())baliPose(e,dt,armO);
     // JACK-O's knife never leaves his hand: snap its grip onto the left wrist wherever the hand went (reload, cast...)
     if(kL&&vmA&&vmA.bones.WristL){const kh=kL.userData.hands.right,sk=kL.userData.scaleK||1;const wv=vmA.bones.WristL.getWorldPosition(new THREE.Vector3());const hv=kL.localToWorld(new THREE.Vector3(-kh.pos[0],kh.pos[1],kh.pos[2]).multiplyScalar(sk));
       kL.position.add(vmRoot.worldToLocal(wv).sub(vmRoot.worldToLocal(hv)));kL.updateMatrixWorld(true);}
@@ -346,7 +347,8 @@ const KN_SKIN={
   admin:{g:'point',o:[-.04,.01,-.09,-.85,.25,.55],tw:-.03,idle:'tap'},
   halloween:{g:'hammer',o:[-.02,.03,-.08,-.7,.25,.6],tw:.12,idle:'heavy'},
   holiday:{g:'loose',o:[-.01,.02,0,.45,-.25,.15],tw:-.06,idle:'cane'},
-  jacko:{g:'revIn',o:[0,.1,-.04,-1.0,.3,.4+PI_],tw:-.1,idle:'rev'}};
+  jacko:{g:'revIn',o:[0,.1,-.04,-1.0,.3,.4+PI_],tw:-.1,idle:'rev'},
+  hunter:{g:'fwd',o:[.012,.002,-.045,-.15,.9,.25],tw:0,idle:'calm'}};   // 발리송: the whole flat of the knife faces you
 const KN_GRIP={fwd:{},saber:{thumb:[0,.05,-1],thumbCurl:[0,5,5],thumbFold:8,curl:[66,70,76,82]},
   hammer:{thumbCurl:[40,60,60],thumbFold:35,curl:[86,88,90,92]},point:{thumbFold:22,curl:[[18,12,6],74,80,86]},
   loose:{thumbCurl:[8,14,14],curl:[54,58,62,68]},rev:{},revIn:{}};
@@ -363,7 +365,7 @@ function knifeHands(K){const u=vmRGun.userData;if(!u.hands||!u.hands.right)retur
 const KN_ANIM={default:['draw','look','slash'],karambit:['kspin','kspin2','slash'],kunai:['kspin','kspin2','stab'],sand:['twirl','twirl','slash'],obsidian:['roll','juggle','hook'],blossom:['butterfly','butterfly','stab'],
   frostbite:['draw','roll','chop'],pulse:['twirl','flourish','slash'],magma:['flourish','toss','chop'],void:['toss','roll','hook'],gilded:['flourish','twirl','stab'],
   dragon:['twirl','juggle','hook'],storm:['butterfly','toss','slash'],toxic:['roll','twirl','stab'],galaxy:['toss','butterfly','hook'],crimson:['flourish','juggle','chop'],
-  aurora:['twirl','flourish','slash'],ocean:['roll','look','slash'],admin:['toss','juggle','stab'],halloween:['flourish','roll','chop'],holiday:['twirl','juggle','slash'],jacko:['butterfly','roll','hook']};
+  aurora:['twirl','flourish','slash'],ocean:['roll','look','slash'],admin:['toss','juggle','stab'],halloween:['flourish','roll','chop'],holiday:['twirl','juggle','slash'],jacko:['butterfly','roll','hook'],hunter:['draw','look','slash']};
 const ezq=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 const knRel=F=>F.map(([t,d])=>[t,...KN_IDLE.map((v,i)=>v+(d[i]||0))]);
 const KN_SW={
@@ -430,11 +432,12 @@ function knifeVM(e,dt){
   const A=ringKn()?KN_ANIM[vmRGun.userData.vis]:vmRGun.userData.gloveObj?KN_ANIM.default:(KN_ANIM[typeof skinFor==='function'?skinFor('knife'):'default']||KN_ANIM.default);
   if(!e._kOn){e._kOn=true;e._kEq=M.now;}
   let p=KN_IDLE.slice(),tr=null;const eqD=A[0]==='draw'?.35:.9,eqT=(M.now-(e._kEq||-9))/eqD;
-  if(e.swingT>0){const dur=e.swingHeavy?.45:.3;const t=1-clamp(e.swingT/dur,0,1);
+  if(e.swingT>0&&!baliOn()){const dur=e.swingHeavy?.45:.3;const t=1-clamp(e.swingT/dur,0,1);
     if(e._swS!==e._swId){e._swS=e._swId;}
     if(e.swingHeavy)p=kfr(KN_HEAVY,t);else{if(t<.05&&!e._swLock){e._swAlt=!e._swAlt;e._swLock=true;}const SW=KN_SW[A[2]];p=SW?kfr(SW[e._swAlt?1:0],t):kfr(e._swAlt?KN_LIGHT2:KN_LIGHT,t);}}
   else{e._swLock=false;
-    if(e.inspectT>0){const t=1-e.inspectT/2;if(A[1]==='look')p=kfr(KN_INSPECT,t);else tr=kTrick(A[1],t,true);}
+    if(baliOn()&&(e.inspectT>0||eqT<1)){const tt=M.now;p[1]+=Math.sin(tt*1.7)*.004;p[4]+=Math.sin(tt*1.3)*.03;}
+    else if(e.inspectT>0){const t=1-e.inspectT/2;if(A[1]==='look')p=kfr(KN_INSPECT,t);else tr=kTrick(A[1],t,true);}
     else if(eqT<1){if(A[0]==='draw')p=kfr(KN_EQUIP,eqT);else{tr=kTrick(A[0],eqT,false);const u=ezq(eqT/.25);p[1]-=.22*(1-u);p[3]-=.8*(1-u);p[5]+=.6*(1-u);}}
     else{const bob=e.onGround?Math.min(1,e.aspd/6.6):0,tt=M.now,ph=e._ph||0,hv=st==='heavy'?1.5:1;
       p[1]+=(.006-Math.abs(Math.cos(ph))*.016)*bob*hv+Math.sin(tt*(st==='heavy'?1.1:1.7))*.004*hv;p[0]+=Math.sin(ph)*.012*bob*hv;p[5]+=Math.sin(ph)*.03*bob;p[4]+=Math.sin(tt*1.3)*.03;
