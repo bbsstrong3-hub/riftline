@@ -2,6 +2,8 @@
 /* ================= ACCOUNTS + CLOUD + SOCIAL + MULTIPLAYER ================= */
 /* ---------- accounts (local + private cloud copy) ---------- */
 const USERS_KEY='riftline_users_v2';
+const CLD=()=>window.RL_P2P&&RL_P2P.on&&window.RL_CLOUD||null;   // site version: a locked copy of the account on public storage servers, so the same ID works on every device
+const minPw=()=>CLD()?6:4;                                       // new passwords only: an account that can be opened from anywhere needs a stronger one
 const defSettings=()=>({sens:1,adsSens:.85,scopeSens:.5,aimMode:'hold',scopeMode:'hold',autoShop:false,fov:78,vol:70,touch:null,tbs:1,quality:'mid',showFps:false,botAim:.85,divot:false,assist:.7,autoFire:true,keySens:1,invY:false,killBan:true,killSnd:true,killVol:80,dmgNum:true,shake:true,bob:true,foeCol:'red',vmPos:'right',
   xh:{color:'#62d3db',len:7,thick:2,gap:4,outline:true,dot:true,dyn:true}});
 const randTag=()=>String(1000+Math.floor(Math.random()*9000));
@@ -66,7 +68,7 @@ async function pushCloud(){
   cloudBusy=false;if(cloudAgain){cloudAgain=false;pushCloud();}
   publishProfile();
 }
-function save(){if(!accKey)return;if(acc&&acc.admin)acc.coins=999999999;const r=store.users[accKey];r.data=acc;r.updated=Date.now();saveStore();queueCloud();}
+function save(){if(!accKey)return;if(acc&&acc.admin)acc.coins=999999999;const r=store.users[accKey];r.data=acc;r.updated=Date.now();saveStore();queueCloud();const C=CLD();if(C)C.touch(accKey);}
 async function fetchRec(k){
   let rec=store.users[k]||null;
   if(NET.db){try{const s=await cloudRef(k).get();if(s.exists){const d=s.data();if(!rec||(d.updated||0)>(rec.updated||0))rec=JSON.parse(JSON.stringify(d));}}catch(e){}}
@@ -80,7 +82,7 @@ function importLegacy(d){
   return d;
 }
 async function accSignup(id,pw){
-  const k=id.toLowerCase();await Promise.race([cloudReady,sleep(5000)]);
+  const k=id.toLowerCase(),C=CLD();if(C){const r=await C.signup(id,pw);if(r!==undefined)return r;}else await Promise.race([cloudReady,sleep(5000)]);
   if(window.RL_SITE&&RL_SITE.on){const r=await RL_SITE.signIn(k,pw,'signup');if(r.err)return r.err;if(r.uid){NET.db=RL_SITE.fs;NET.uid=r.uid;NET.checked=true;setCloudStatus();}}
   const rec=await fetchRec(k);if(rec)return '이미 있는 아이디예요. 로그인해 주세요.';
   const salt=newSalt();const data=importLegacy(defData());data.name=id;
@@ -88,7 +90,7 @@ async function accSignup(id,pw){
   doLogin(k);toast(id+'#'+acc.tag+' 계정을 만들었어요');return null;
 }
 async function accLogin(id,pw){
-  const k=id.toLowerCase();await Promise.race([cloudReady,sleep(5000)]);
+  const k=id.toLowerCase();if(CLD())return CLD().login(id,pw);await Promise.race([cloudReady,sleep(5000)]);
   if(window.RL_SITE&&RL_SITE.on){const r=await RL_SITE.signIn(k,pw,'login');if(r.err)return r.err;if(r.uid){NET.db=RL_SITE.fs;NET.uid=r.uid;NET.checked=true;setCloudStatus();}}
   const rec=await fetchRec(k);if(!rec)return '없는 아이디예요. 회원가입을 해 주세요.';
   if(await hashPw(pw,rec.salt)!==rec.hash)return '비밀번호가 맞지 않아요.';
@@ -99,18 +101,20 @@ function doLogin(k){
   if(window.RL_P2P&&RL_P2P.on&&RL_P2P.fs){NET.uid=RL_P2P.login(k);NET.db=RL_P2P.fs;NET.checked=true;NET.room=null;NET.roomState='off';}
   saveStore();queueCloud();
   onLoggedIn();if(NET.checked)netStartSocial();
+  if(CLD())CLD().start(k);
 }
-function logout(){save();netLeaveParty();netStopSocial();accKey=null;acc=null;store.current=null;saveStore();onLoggedOut();
+function logout(){const k0=accKey;save();netLeaveParty();netStopSocial();accKey=null;acc=null;store.current=null;saveStore();onLoggedOut();
   if(window.RL_P2P&&RL_P2P.on&&RL_P2P.logout){RL_P2P.logout();NET.db=null;NET.room=null;NET.roomState='off';NET.lobbyPeers=[];}
-  if(window.RL_SITE&&RL_SITE.on){RL_SITE.signOut();NET.db=null;NET.uid=null;NET.room=null;NET.roomState='off';NET.lobbyPeers=[];}}
+  if(window.RL_SITE&&RL_SITE.on){RL_SITE.signOut();NET.db=null;NET.uid=null;NET.room=null;NET.roomState='off';NET.lobbyPeers=[];}
+  if(CLD())CLD().leave(k0);}
 async function changePassword(oldPw,newPw){
   const rec=store.users[accKey];if(await hashPw(oldPw,rec.salt)!==rec.hash)return '지금 비밀번호가 맞지 않아요.';
-  if(newPw.length<4)return '새 비밀번호는 4자 이상이어야 해요.';
+  if(newPw.length<minPw())return '새 비밀번호는 '+minPw()+'자 이상이어야 해요.';
   if(window.RL_SITE&&RL_SITE.on)await RL_SITE.changePw(accKey,oldPw,newPw);
-  rec.salt=newSalt();rec.hash=await hashPw(newPw,rec.salt);save();return null;
+  const old={salt:rec.salt,hash:rec.hash},salt=newSalt(),hash=await hashPw(newPw,salt);rec.salt=salt;rec.hash=hash;save();if(CLD())CLD().repass(accKey,old);return null;
 }
 function setCloudStatus(){
-  const on=!!NET.db;const t=window.RL_P2P&&RL_P2P.on?'이 기기에 저장돼요 · 친구는 서버 없이 직접 연결돼요':!NET.checked?'클라우드 확인 중…':on?(window.RL_SITE&&RL_SITE.on?'클라우드 저장 켜짐 · 다른 기기에서도 이 아이디로 로그인돼요':'클라우드 저장 켜짐 · 같은 Claude 계정이면 다른 기기에서도 이 아이디로 로그인돼요'):'이 기기에만 저장돼요 · 지금은 클라우드를 쓸 수 없어요';
+  const cs=CLD()&&CLD().status(),on=cs?cs.on:!!NET.db;const t=cs?cs.t:window.RL_P2P&&RL_P2P.on?'이 기기에 저장돼요 · 친구는 서버 없이 직접 연결돼요':!NET.checked?'클라우드 확인 중…':on?(window.RL_SITE&&RL_SITE.on?'클라우드 저장 켜짐 · 다른 기기에서도 이 아이디로 로그인돼요':'클라우드 저장 켜짐 · 같은 Claude 계정이면 다른 기기에서도 이 아이디로 로그인돼요'):'이 기기에만 저장돼요 · 지금은 클라우드를 쓸 수 없어요';
   document.querySelectorAll('.cloudSt').forEach(el=>{el.textContent=t;el.classList.toggle('on',on);});
 }
 const myNT=()=>acc?acc.name+'#'+acc.tag:'';

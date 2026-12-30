@@ -2,7 +2,7 @@
 <script>
 /* Always the newest version. GitHub lets a browser keep this page for ten minutes, so an update could stay invisible.
    This asks for the current version number past every cache; if this copy is older, it loads the new one. An open tab checks again when you come back to it, but never during a match or in a party. */
-(function(){var V='a66bfa6eb8',N='',wait=0;if(V.charAt(0)==='@')return;
+(function(){var V='fa41637fd4',N='',wait=0;if(V.charAt(0)==='@')return;
   function busy(){try{var a=document.activeElement;return typeof M!=='undefined'&&!!M||typeof NET!=='undefined'&&!!NET.party||!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value);}catch(e){return false;}}
   function go(){wait=0;if(busy()){wait=setTimeout(go,4000);return;}location.replace(location.pathname+'?v='+N+location.hash);}
   function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=t.trim();if(!/^[0-9a-f]{10}$/.test(t))return;
@@ -234,6 +234,13 @@ select.tin{padding:9px 10px}
 .cloudSt{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;line-height:1.4}
 .cloudSt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}
 .cloudSt.on::before{background:var(--good)}
+#lgSeg button{font-size:17px;padding:12px 6px}#lgSwap[hidden]{display:none}
+#login{align-items:flex-start}#login>.card{margin-top:auto;margin-bottom:auto}
+@media (max-height:560px){#login h1{font-size:38px}#login .eyebrow{display:none}#login .card{gap:9px}#lgSeg button{padding:8px 6px;font-size:15px}#login .tin{padding:7px 10px}}
+#cldBox{position:fixed;z-index:31;left:50%;transform:translateX(-50%);top:calc(76px + env(safe-area-inset-top,0px));width:min(480px,calc(100vw - 28px));box-sizing:border-box;background:rgba(10,14,20,.96);border:1px solid var(--amber);padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#cldBox p{margin:0;font-size:13px;color:var(--mute);line-height:1.5}#cldBox .row{gap:8px;flex-wrap:nowrap}#cldBox .tin{flex:1;padding:8px 10px;font-size:15px}#cldBox .sb{white-space:nowrap;padding:9px 12px}#cldBox .err:empty{display:none}
+#lobby[hidden]~#cldBox{display:none}
+@media (max-width:420px){#cldBox .row{flex-wrap:wrap}#cldBox .tin{flex-basis:100%}}
 .note{font-size:12px;color:var(--mute);line-height:1.5;margin:0}
 .box{background:var(--panel);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .mono{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--ink);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
@@ -707,13 +714,14 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
   <form class="card" id="loginForm" autocomplete="on">
     <div class="eyebrow" id="lgEy">ACCOUNT LOGIN</div>
     <h1>RIFT<span>/</span>LINE</h1>
+    <div class="seg" id="lgSeg"><button type="button" data-su="0">로그인</button><button type="button" data-su="1">회원가입</button></div>
     <div class="field"><label for="lgId">아이디</label><input class="tin" id="lgId" name="username" autocomplete="username" maxlength="16" placeholder="영문, 숫자, _ 3~16자"></div>
     <div class="field"><label for="lgPw">비밀번호</label><input class="tin" id="lgPw" name="password" type="password" autocomplete="current-password" maxlength="40" placeholder="4자 이상"></div>
     <div class="field" id="lgPw2Wrap" hidden><label for="lgPw2">비밀번호 확인</label><input class="tin" id="lgPw2" type="password" autocomplete="new-password" maxlength="40"></div>
     <div class="err" id="lgErr"></div>
     <div class="row"><button class="go" type="submit" id="lgBtn">로그인</button><button class="linkb" type="button" id="lgSwap">계정이 없나요? 회원가입</button></div>
-    <div class="cloudSt">클라우드 확인 중…</div>
-    <p class="note">게임 전용 계정이에요. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요.</p>
+    <div class="cloudSt on">다른 기기에서 만든 아이디로도 로그인돼요</div>
+    <p class="note">게임 전용 계정이에요. 다른 사이트에서 쓰는 비밀번호는 쓰지 마세요. 잊어버리면 되찾을 수 없어요.<br>기록은 네 비밀번호로 잠가서 공개 저장 서버에 둬요. 비밀번호를 모르면 아무도 못 열어요.</p>
   </form>
 </div>
 
@@ -896,7 +904,8 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
   <p class="note">사람 모델과 1인칭 팔: Microsoft Rocketbox Avatar Library (MIT, © 2020 Microsoft) · KR2.0·OMEGA 로봇: Mixamo X Bot (three.js 예제 모델, Adobe Mixamo) · 애니메이션: Quaternius Universal Animation Library · Ultimate Animated Character Pack (CC0) ·
   총: Poly Haven 「Service Pistol」「Bolt Action Rifle」「Machete」(CC0), 3D Model Haven gun pack — Kriss Vector, Mossberg 500 (CC0, Rajil Jose Macatangay), OpenGameArt 「AKM」(CC0, LonesomeDucky), 「M4A1」 by TORI106 (CC BY 4.0, 크기·방향 조정), Quaternius 기관단총 (CC0) ·
   정찰자 발리송: 제작자가 Meshy로 직접 만든 모델 · 발리송 소리: Kenney (CC0) ·
-  바닥·벽 텍스처: Poly Haven (CC0) · 모델 변환·리깅: mini-cry 프로젝트 자료를 바탕으로 했어요.</p>
+  바닥·벽 텍스처: Poly Haven (CC0) · 모델 변환·리깅: mini-cry 프로젝트 자료를 바탕으로 했어요. ·
+  온라인 연결: PeerJS (MIT) · 계정 서명: noble-secp256k1 (MIT, © 2019 Paul Miller) · 계정 보관: 공개 Nostr 저장 서버들</p>
 </div>
 
 <div id="setOv" class="ov" hidden>
@@ -934,8 +943,8 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
 <div id="rot">기기를 가로로 돌려 주세요</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<!-- site version: one open server for everybody who has this site open, browser to browser (PeerJS is inside p2p.js) -->
-<script src="p2p.js?v=7ec5e129"></script>
+<!-- site version: one open server for everybody who has this site open, browser to browser (PeerJS is inside p2p.js); accounts work on every device (locked copies on public storage servers) -->
+<script src="p2p.js?v=50d9f43e"></script>
 <script src="js/data.js?v=38ca3488" charset="utf-8"></script>
 <script src="js/core.js?v=36bd4960" charset="utf-8"></script>
 <script src="lib/GLTFLoader.js?v=7aba93fd"></script>
@@ -948,8 +957,8 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
 <script src="js/game.js?v=ce62ccdb" charset="utf-8"></script>
 <script src="js/ai.js?v=32f357d7" charset="utf-8"></script>
 <script src="js/kills.js?v=ac1d4dbd" charset="utf-8"></script>
-<script src="js/net.js?v=1ac8b56f" charset="utf-8"></script>
-<script src="js/ui.js?v=c8e2b4c3" charset="utf-8"></script>
+<script src="js/net.js?v=924894bb" charset="utf-8"></script>
+<script src="js/ui.js?v=94e4d428" charset="utf-8"></script>
 <script src="js/shop.js?v=78f1eea0" charset="utf-8"></script>
 <script src="js/gunfx.js?v=cd7a9dcb" charset="utf-8"></script>
 <script src="js/skinfx.js?v=f30fb6e3" charset="utf-8"></script>

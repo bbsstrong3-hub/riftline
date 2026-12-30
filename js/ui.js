@@ -26,15 +26,17 @@ function dmgNumber(t,n,head){
 /* ---------- login ---------- */
 let signupMode=false;
 function lgMode(su){signupMode=su;$('lgEy').textContent=su?'CREATE ACCOUNT':'ACCOUNT LOGIN';$('lgBtn').textContent=su?'회원가입':'로그인';
-  $('lgSwap').textContent=su?'이미 계정이 있나요? 로그인':'계정이 없나요? 회원가입';$('lgPw2Wrap').hidden=!su;$('lgErr').textContent='';$('lgPw').autocomplete=su?'new-password':'current-password';}
+  $('lgSwap').textContent=su?'이미 계정이 있나요? 로그인':'계정이 없나요? 회원가입';$('lgPw2Wrap').hidden=!su;$('lgErr').textContent='';$('lgPw').autocomplete=su?'new-password':'current-password';$('lgPw').placeholder=(su?minPw():4)+'자 이상';
+  const sg=$('lgSeg');if(sg){[...sg.children].forEach(b=>b.classList.toggle('sel',(b.dataset.su==='1')===su));$('lgSwap').hidden=true;}}   // site version: two clear buttons, because people now also come with an account from another device
+if($('lgSeg'))$('lgSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lgMode(b.dataset.su==='1');});
 $('lgSwap').addEventListener('click',()=>lgMode(!signupMode));
 $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();initAudio();
   const id=$('lgId').value.trim(),pw=$('lgPw').value;const err=m=>{$('lgErr').textContent=m||'';};
   if(!/^[A-Za-z0-9_]{3,16}$/.test(id))return err('아이디는 영문, 숫자, _ 로 3~16자여야 해요.');
-  if(pw.length<4)return err('비밀번호는 4자 이상이어야 해요.');
+  const mp=signupMode?minPw():4;if(pw.length<mp)return err('비밀번호는 '+mp+'자 이상이어야 해요.');
   if(signupMode&&pw!==$('lgPw2').value)return err('비밀번호 확인이 달라요.');
-  $('lgBtn').disabled=true;err(NET.checked?'':'클라우드를 확인하는 중이에요…');
+  $('lgBtn').disabled=true;err(CLD()?(signupMode?'만드는 중이에요…':'계정을 찾는 중이에요…'):NET.checked?'':'클라우드를 확인하는 중이에요…');
   try{const r=signupMode?await accSignup(id,pw):await accLogin(id,pw);err(r);}finally{$('lgBtn').disabled=false;}
 });
 function onLoggedIn(){
@@ -609,8 +611,8 @@ function renderCareer(){
     '<div class="stats"><div><b>'+s.m+'</b><span>매치</span></div><div><b>'+(s.m?Math.round(s.w/s.m*100):0)+'%</b><span>승률</span></div><div><b>'+(s.k/Math.max(1,s.d)).toFixed(2)+'</b><span>K/D</span></div><div><b>'+(s.k?Math.round(s.hs/s.k*100):0)+'%</b><span>헤드샷</span></div></div>'+
     '<div class="stats"><div><b>'+(s.plants||0)+'</b><span>설치</span></div><div><b>'+(s.defuses||0)+'</b><span>해제</span></div><div><b>'+(s.aces||0)+'</b><span>에이스</span></div><div><b>'+(s.a||0)+'</b><span>도움</span></div></div>'+
     '<div class="lab">요원 숙련도</div><div class="mastery">'+AGENTS.filter(a=>!a.admin||acc.agents.includes(a.id)).map(a=>{const p=stepProgress(acc.am[a.id]||0,AM_STEPS);return '<div class="mi"><b>'+a.name+'<em>'+p.l+'</em></b><div class="mbar"><i style="width:'+Math.round(p.p*100)+'%;background:'+hex(a.color)+'"></i></div></div>';}).join('')+'</div>'+
-    '<div class="cloudSt"></div>'+
-    '<div class="field"><label>비밀번호 바꾸기</label><input class="tin" id="pwOld" type="password" placeholder="지금 비밀번호" autocomplete="current-password"><input class="tin" id="pwNew" type="password" placeholder="새 비밀번호 (4자 이상)" autocomplete="new-password"><div class="err" id="pwErr"></div><button class="sb ghost" id="pwBtn">비밀번호 변경</button></div>'+
+    '<div class="cloudSt"></div>'+(CLD()?CLD().panel():'')+
+    '<div class="field"><label>비밀번호 바꾸기</label><input class="tin" id="pwOld" type="password" placeholder="지금 비밀번호" autocomplete="current-password"><input class="tin" id="pwNew" type="password" placeholder="새 비밀번호 ('+minPw()+'자 이상)" autocomplete="new-password"><div class="err" id="pwErr"></div><button class="sb ghost" id="pwBtn">비밀번호 변경</button></div>'+
     '<div class="row"><button class="sb ghost" id="logoutBtn">로그아웃</button><button class="sb ghost" id="resetAcc">진행 초기화</button></div>';
   setCloudStatus();
   const md=k=>MODES[k]?MODES[k].name:'일반';
