@@ -35,7 +35,13 @@ document.addEventListener('pointerlockchange',()=>{inp.locked=document.pointerLo
 // a refused lock is only temporary: fall back to drag-look for now and try again on the next click (after ESC the browser needs ~1 s)
 function lockFail(){inp.lockFails=(inp.lockFails||0)+1;inp.noLock=true;inp.lockRetryAt=performance.now()+(inp.lockFails>6?4000:1100);}
 document.addEventListener('pointerlockerror',lockFail);
+// on a tablet or phone the cursor is never locked by itself (it stayed hidden until Esc); the setting can turn it on for a real mouse
+const wantLock=()=>{const v=S().plock;if(v!=null)return !!v;try{return !matchMedia('(pointer: coarse)').matches;}catch(e){return true;}};
+// a finger also arrives as a mouse click a moment later: those clicks are not a mouse
+let touchT=-1e9;addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')touchT=performance.now();},{capture:true,passive:true});addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')touchT=performance.now();},{capture:true,passive:true});
+const fromTouch=e=>!!(e.sourceCapabilities&&e.sourceCapabilities.firesTouchEvents)||performance.now()-touchT<700;
 function askLock(){
+  if(!wantLock()){inp.noLock=true;return;}
   if(inp.locked)return;const now=performance.now();
   if(now<(inp.lockRetryAt||0)||now-(inp.lockAsked||0)<400)return;
   inp.lockAsked=now;
@@ -46,6 +52,7 @@ addEventListener('mousemove',e=>{if(!inMatchView()||M.paused||shopOpen)return;if
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 // mousedown/mouseup report every button even while another is held, so aiming never blocks firing
 canvas.addEventListener('mousedown',e=>{
+  if(fromTouch(e))return;
   initAudio();canvas.focus();
   if(!inMatchView()||M.paused||shopOpen)return;
   askLock();
@@ -55,8 +62,10 @@ canvas.addEventListener('mousedown',e=>{
 addEventListener('mouseup',e=>{if(e.button===0)inp.mouse=false;else if(e.button===2&&M)aimPress(false);});
 // touch: left side joystick, right side look; buttons handled separately
 const looks=new Map();let stickId=null,stickOx=0,stickOy=0;
+canvas.addEventListener('touchstart',e=>{if(inMatchView()&&e.cancelable)e.preventDefault();},{passive:false}); // no long-press menu, no stand-in mouse clicks
 canvas.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse')return;
+  {const a=document.activeElement;if(a&&typingIn(a))a.blur();}
   initAudio();if(!inMatchView()||M.paused||shopOpen)return;
   if(!M.me.alive&&!M.mode.tdm&&!M.mode.range){pickSpec(1);return;}
   if(e.clientX<innerWidth*.42&&stickId===null){stickId=e.pointerId;stickOx=e.clientX;stickOy=e.clientY;const s=$('stick');s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.display='block';$('knob').style.transform='';}
@@ -71,6 +80,7 @@ function endPointer(e){if(e.pointerId===stickId){stickId=null;joy.x=joy.y=0;$('s
 addEventListener('pointerup',endPointer);addEventListener('pointercancel',endPointer);
 function holdBtn(id,onDown,onUp,aim){
   const el=$(id);
+  el.addEventListener('touchstart',e=>{if(!document.body.classList.contains('tedit')&&e.cancelable)e.preventDefault();},{passive:false});
   el.addEventListener('pointerdown',e=>{if(document.body.classList.contains('tedit'))return;e.preventDefault();e.stopPropagation();initAudio();if(!M)return;el.classList.add('on');onDown();if(aim)looks.set(e.pointerId,{x:e.clientX,y:e.clientY});
     const up=ev=>{if(ev.pointerId!==e.pointerId)return;el.classList.remove('on');if(onUp)onUp();looks.delete(e.pointerId);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);};
     addEventListener('pointerup',up);addEventListener('pointercancel',up);});

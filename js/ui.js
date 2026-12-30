@@ -663,6 +663,7 @@ $('sDivot').addEventListener('change',e=>setDivot(e.target.checked));
 $('sAutoFire').addEventListener('change',e=>{S().autoFire=e.target.checked;saveSoon();});
 [['sKillBan','killBan'],['sKillSnd','killSnd'],['sDmgNum','dmgNum'],['sShake','shake'],['sBob','bob'],['sInvY','invY']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S()[k]=e.target.checked;saveSoon();}));
 $('sFps').addEventListener('change',e=>{S().showFps=e.target.checked;applySettings();saveSoon();});
+$('sLock').addEventListener('change',e=>{S().plock=e.target.checked;inp.noLock=!e.target.checked;if(!e.target.checked)try{document.exitPointerLock();}catch(_){}saveSoon();});
 $('sTouch').addEventListener('change',e=>{S().touch=e.target.checked;applySettings();saveSoon();if(M)$('touch').hidden=!touchUI;document.body.classList.toggle('touch',touchUI);});
 const segBind=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S()[key]=b.dataset.v;if(M)M.me.scoped=false;applySettings();saveSoon();renderSettings();});
 segBind('sAim','aimMode');segBind('sScopeMode','scopeMode');
@@ -700,7 +701,7 @@ $('zoomSet').addEventListener('input',e=>{const r=e.target.closest('input[data-k
 $('zoomSet').addEventListener('click',e=>{const b=e.target.closest('.seg[data-k] button');if(!b)return;const wid=b.closest('.zw').dataset.w;zcfg(wid).mode=b.dataset.v;if(M&&M.me)M.me.scoped=false;saveSoon();renderZoomSet();});
 function renderSettings(){renderOnSet();
   if(!acc)return;setBinds.forEach(f=>f());renderZoomSet();
-  {const P=xvNow().P;$('sXhOut').checked=!!P.h;$('sXhDot').checked=!!P.d;$('sXhDyn').checked=!!(P['0m']||P['0f']);}$('sTouch').checked=touchUI;$('sAutoShop').checked=!!S().autoShop;$('sDroneAuto').checked=S().droneAuto!==false;$('sFps').checked=!!S().showFps;
+  {const P=xvNow().P;$('sXhOut').checked=!!P.h;$('sXhDot').checked=!!P.d;$('sXhDyn').checked=!!(P['0m']||P['0f']);}$('sTouch').checked=touchUI;$('sLock').checked=wantLock();$('sAutoShop').checked=!!S().autoShop;$('sDroneAuto').checked=S().droneAuto!==false;$('sFps').checked=!!S().showFps;
   $('sDivot').checked=!!S().divot;$('sAutoFire').checked=S().autoFire!==false;
   [['sKillBan','killBan'],['sKillSnd','killSnd'],['sDmgNum','dmgNum'],['sShake','shake'],['sBob','bob'],['sInvY','invY']].forEach(([id,k])=>$(id).checked=S()[k]!==false&&!!(S()[k]||k!=='invY'));
   [['sAim','aimMode'],['sScopeMode','scopeMode'],['sQual','quality'],['sFoeCol','foeCol'],['sVmPos','vmPos']].forEach(([id,k])=>[...$(id).children].forEach(b=>b.classList.toggle('sel',b.dataset.v===S()[k])));

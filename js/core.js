@@ -227,6 +227,16 @@ const KEY_ACTIONS=[['KeyW','앞으로'],['KeyS','뒤로'],['KeyA','왼쪽'],['Ke
   ['Digit1','주무기'],['Digit2','보조무기'],['Digit3','칼'],['Digit4','조준선 바꾸기'],['KeyQ','Q 스킬'],['KeyE','E 스킬'],['KeyX','궁극기'],['KeyT','살펴보기'],['KeyV','스프레이'],['KeyO','핑'],['KeyG','코어 설치·해제'],
   ['KeyB','상점'],['Tab','점수판'],['KeyU','채팅'],['KeyN','마이크']];
 let KB_WAIT=null;
+/* ---------- the browser keeps its hands off during a match ----------
+   Crouching with Ctrl turned ordinary keys into browser shortcuts: Ctrl+W (crouch and walk) closed the tab, Ctrl+R (crouch and reload) reloaded the page, Ctrl+1 to 3 jumped to another tab.
+   Chrome on Android asks the page first, and so does a computer in full screen; in a normal computer window Ctrl+W cannot be stopped, so leaving a running match asks once.
+   A long press or a right click no longer opens the browser's own menu anywhere, except where something can be typed. */
+const typingIn=t=>!!(t&&t.closest&&t.closest('input,textarea,select'));
+const inGameNow=()=>{try{return !!inMatchView();}catch(e){return false;}};
+addEventListener('keydown',e=>{if(e._rl||!inGameNow()||typingIn(e.target))return;if(e.ctrlKey||e.metaKey||e.altKey||e.key==='Alt'||e.key==='ContextMenu'||/^F[1367]$/.test(e.key))e.preventDefault();},true);
+addEventListener('contextmenu',e=>{if(!typingIn(e.target))e.preventDefault();},true);
+addEventListener('dragstart',e=>{if(!typingIn(e.target))e.preventDefault();},true);
+addEventListener('beforeunload',e=>{try{if(inGameNow()&&!M.ended&&!M.demo&&!M.mode.range&&!M.mode.tut){e.preventDefault();e.returnValue='';}}catch(_){}});
 function kbMap(){try{return (typeof S==='function'&&S().keys)||{};}catch(e){return {};}}
 function kbRemap(code){const m=kbMap();for(const def in m){if(m[def]===code)return def;}
   if(m[code]&&m[code]!==code)return null; // its default key was moved elsewhere -> this key does nothing now
