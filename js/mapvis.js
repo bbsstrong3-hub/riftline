@@ -41,11 +41,11 @@ const THEME={
     floor:['sand',0xcdb596,5],slab:['stone',0xe0d2bc,3],
     W:['stone',0xe6d6bd,2.8],W2:['rubble',0xd8c9b0,2.4],WOOD:['planks',0xcfa67a,1.4],METAL:['rust',0xb08a6a,2,{metal:.3,rough:.6}],BOUND:['rock',0xc9b39a,4],
     cap:['concrete',0xcbbca6,2],skirt:['stone',0x8f8070,2],trim:0xd9a441,frame:['wood',0x5f4127,1],panel:['rust',0x9a7b62,1.6,{metal:.3,rough:.55}],outside:'dunes'},
-  maple:{sky:['#2a1f3d','#7a4a5e','#e8875a','#ffcf8a'],fog:0xe3a97e,fogN:70,fogF:230,hemi:[0xffe6cc,0x6a4a30],hemiI:.8,sun:0xffc48a,sunI:2.5,sunPos:[-55,32,24],exp:1.08,
+  maple:{sky:['#2a1f3d','#7a4a5e','#e8875a','#ffcf8a'],fog:0xd08a72,fogN:46,fogF:300,hemi:[0xc9b6e6,0x7c5238],hemiI:.62,sun:0xffb070,sunI:3.3,sunPos:[-46,30,40],exp:1.02,
     floor:['dirt',0xd2ad84,5],slab:['stone',0xe2d4bd,3],
     W:['plaster',0xf6eee2,2.6],W2:['stone',0xd8cbb6,2.6],WOOD:['planks',0xc98a58,1.4],METAL:['rust',0xa8603e,2,{metal:.3,rough:.6}],BOUND:['darkrock',0x9a8676,4],
     cap:['wood',0x5e3520,1.2],skirt:['stone',0x7d7266,2],trim:0xd2402a,frame:['wood',0x4a2a18,1],panel:['wood',0x7a4428,1.6],
-    lights:[[-32,3.4,-8.6,0xffb060],[32,3.4,-8.6,0xffb060],[0,3.4,-12.6,0xffb060],[0,4.2,4,0xff9a50]],outside:'hills',maple:true},
+    lights:[[-32,3.6,-10.2,0xffa050],[32,3.6,-10.2,0xffa050],[0,3.6,-14,0xffa050],[0,4.4,-3,0xff9a50]],outside:'hills',maple:true},
   range:{sky:['#1a2633','#3a5064','#8aa1b3','#c9d6df'],fog:0xa7b6c2,fogN:55,fogF:160,hemi:[0xe8f0f8,0x5a646c],hemiI:.8,sun:0xffffff,sunI:2,sunPos:[20,40,15],exp:1,
     floor:['floor',0xc9ccd0,4],slab:['concrete',0xd6d8db,3],
     W:['concrete',0xc0c6cc,3],W2:['concrete',0xa9b0b7,3],WOOD:['planks',0xc7a57c,1.4],METAL:['bluemetal',0x9fb2c2,1.6,{metal:.5,rough:.45}],BOUND:['concrete',0xb5bcc3,3],
@@ -110,12 +110,14 @@ function buildMapVisual(id,force){
   renderer.toneMappingExposure=T.exp||1;
   if(!gfxLow)makeEnv(T);else{scene.environment=null;if(typeof vmScene!=='undefined')vmScene.environment=null;}
   if(typeof vmHemi!=='undefined'){vmHemi.color.setHex(T.hemi[0]);vmHemi.groundColor.setHex(T.hemi[1]);vmHemi.intensity=T.hemiI+.35;vmSun.color.setHex(T.sun);vmSun.intensity=Math.min(1.6,T.sunI*.6);}
+  const tmp=!!T.maple&&typeof TEMPLE!=='undefined'; // the temple has its own builder; pictures only, the walls stay where the map data puts them
+  if(tmp)TEMPLE.build(T,MD,R);
   const mats={};const M=(key,def)=>{if(mats[key])return mats[key];const d=def||T[key];mats[key]=surf(d[0],d[1],d[3]);mats[key].userData.tile=d[2];return mats[key];};
   const builders={};const GB=k=>builders[k]||(builders[k]=new GeoBuilder());
   const tile=k=>(T[k]&&T[k][2])||2;
   const off=()=>({ox:R(),oy:R()});
   const cont=T.containers||null;
-  BOXES.filter(b=>b.static&&b.brk==null&&b.door==null).forEach((b,bi)=>{
+  if(!tmp)BOXES.filter(b=>b.static&&b.brk==null&&b.door==null).forEach((b,bi)=>{
     const {x0,x1,z0,z1}=b,h=b.h;
     const isBound=h>=7;
     if(isBound){GB('BOUND').box(x0,0,z0,x1,h,z1,tile('BOUND'),off());GB('cap').box(x0-.05,h,z0-.05,x1+.05,h+.25,z1+.05,tile('cap'));return;}
@@ -175,23 +177,25 @@ function buildMapVisual(id,force){
     trimP:()=>surf(null,T.trim,{rough:.6}),trimG:()=>new THREE.MeshBasicMaterial({color:T.trim}),trimG2:()=>new THREE.MeshBasicMaterial({color:T.trim2||T.trim})};
   for(const k in builders){const mat=mats[k]||(extra[k]?extra[k]():M(k));const m=builders[k].mesh(mat);if(m){if(k.startsWith('trimG'))m.castShadow=false;mapGroup.add(m);}}
   // floor
+  if(!tmp){
   const fl=T.floor;const floorMat=surf(fl[0],fl[1],fl[3]);
   const FW=MW*2,FD=MDp*2;const fg=new THREE.PlaneGeometry(FW,FD,1,1);const uv=fg.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*FW/fl[2],uv.getY(i)*FD/fl[2]);
   const floor=new THREE.Mesh(fg,floorMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;mapGroup.add(floor);
   // paved stone paths along the lanes (maple)
   if(T.maple){const pm=surf('stone',0xe6d8c2,{rough:.85});const pv=(x0,z0,x1,z1)=>{const w=x1-x0,d=z1-z0;const g=new THREE.PlaneGeometry(w,d);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w/2.2,u.getY(i)*d/2.2);const m=new THREE.Mesh(g,pm);m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.004,(z0+z1)/2);m.receiveShadow=true;mapGroup.add(m);};
     pv(-3,-8,3,30);pv(-44,-7,-40,30);pv(40,-7,44,30);pv(-24,-7,-20,22);pv(20,-7,24,22);pv(-44,24,44,28);pv(-40,-7.6,-35,-5);pv(35,-7.6,40,-5);}
+  }
   // site slabs + decals
   const slabMat=surf(T.slab[0],T.slab[1],T.slab[3]);
   (MD.sites||[]).forEach(s=>{
     const w=s.x1-s.x0,d=s.z1-s.z0;const g=new THREE.PlaneGeometry(w,d);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*w/T.slab[2],u.getY(i)*d/T.slab[2]);
-    const m=new THREE.Mesh(g,slabMat);m.rotation.x=-Math.PI/2;m.position.set((s.x0+s.x1)/2,.006,(s.z0+s.z1)/2);m.receiveShadow=true;mapGroup.add(m);
+    if(!tmp){const m=new THREE.Mesh(g,slabMat);m.rotation.x=-Math.PI/2;m.position.set((s.x0+s.x1)/2,.006,(s.z0+s.z1)/2);m.receiveShadow=true;mapGroup.add(m);}
     const c=document.createElement('canvas');c.width=c.height=256;const cg=c.getContext('2d');
     cg.strokeStyle='rgba(255,181,71,.85)';cg.lineWidth=9;cg.beginPath();cg.arc(128,128,112,0,Math.PI*2);cg.stroke();cg.setLineDash([18,14]);cg.lineWidth=4;cg.beginPath();cg.arc(128,128,96,0,Math.PI*2);cg.stroke();
     cg.fillStyle='rgba(255,181,71,.9)';cg.font='bold 150px "Chakra Petch", sans-serif';cg.textAlign='center';cg.textBaseline='middle';cg.fillText(s.n,128,138);
     const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;
     const dm=new THREE.Mesh(new THREE.PlaneGeometry(7,7),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
-    dm.rotation.x=-Math.PI/2;dm.position.set(s.dx,.012,s.dz);mapGroup.add(dm);
+    dm.rotation.x=-Math.PI/2;dm.position.set(s.dx,tmp?.022:.012,s.dz);mapGroup.add(dm);
     // painted site letter on a nearby wall-high sign
     const sc=document.createElement('canvas');sc.width=128;sc.height=128;const sg=sc.getContext('2d');sg.fillStyle='#ffb547';sg.fillRect(0,0,128,128);sg.fillStyle='#15171b';sg.font='bold 96px "Chakra Petch",sans-serif';sg.textAlign='center';sg.textBaseline='middle';sg.fillText(s.n,64,70);
     const st=new THREE.CanvasTexture(sc);st.encoding=THREE.sRGBEncoding;const sign=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({map:st,roughness:.6}));
@@ -202,12 +206,12 @@ function buildMapVisual(id,force){
   (()=>{const br=MD.bar||[15.6,-17.2];return [[br[0]-.4],[br[1]+.4]];})().forEach(([z])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(MW*2-3,3),bar);p.position.set(0,1.5,z);p.userData.barrier=true;mapGroup.add(p);});
   mapGroup.userData.barriers=mapGroup.children.filter(o=>o.userData.barrier);
   if(id!=='range'&&!MD.noPick){ // spawn floor marks
-    [[(MD.atk||ATK_SPAWNS)[0][1]-.6,1],[(MD.def||DEF_SPAWNS)[0][1]+.2,-1]].forEach(([z,s])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(16,4),new THREE.MeshBasicMaterial({color:s>0?0xff4f7b:0x4fa8ff,transparent:true,opacity:.12,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,.01,z);mapGroup.add(m);});
+    [[(MD.atk||ATK_SPAWNS)[0][1]-.6,1],[(MD.def||DEF_SPAWNS)[0][1]+.2,-1]].forEach(([z,s])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(16,4),new THREE.MeshBasicMaterial({color:s>0?0xff4f7b:0x4fa8ff,transparent:true,opacity:.12,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(0,tmp?.021:.01,z);mapGroup.add(m);});
   }
-  buildOutside(T,R);
+  if(!tmp)buildOutside(T,R);
   try{buildGimVisual(MD,T,R);}catch(e){console.warn('gim vis',e);}
   // neon/point lights (few, they cost)
-  if(T.lights&&!gfxLow)T.lights.forEach(([x,y,z,c])=>{const l=new THREE.PointLight(c,2.2,16,2);l.position.set(x,y,z);scene.add(l);mapLights.push(l);
+  if(T.lights&&!gfxLow)T.lights.forEach(([x,y,z,c])=>{const l=new THREE.PointLight(c,2.2,16,2);l.position.set(x,y,z);scene.add(l);mapLights.push(l);if(tmp)return;
     const bulb=new THREE.Mesh(new THREE.SphereGeometry(.08,8,6),new THREE.MeshBasicMaterial({color:c}));bulb.position.set(x,y,z);mapGroup.add(bulb);});
   applyShadowSettings();
 }
@@ -244,7 +248,7 @@ function buildOutside(T,R){
 /* ---------- map gimmicks: teleporters, breakable walls, buttons and the doors they shut ---------- */
 function buildGimVisual(MD,T,R){
   const G=MD.gim;const U=mapGroup.userData.gim={brk:[],door:[],btn:[],tp:[]};
-  if(T.maple)buildMaple(T,R);
+  if(T.maple&&typeof TEMPLE==='undefined')buildMaple(T,R);
   if(!G)return;
   // breakable walls: cracked plaster panels with timber bracing (they show cracks as they take damage)
   for(const b of BOXES){if(b.brk==null)continue;const g=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d),surf('rubble',0xe8d2b8,{rough:.95}));m.position.y=b.h/2;m.castShadow=m.receiveShadow=true;g.add(m);
@@ -256,8 +260,8 @@ function buildGimVisual(MD,T,R){
     g.position.set(b.cx,0,b.cz);mapGroup.add(g);U.brk.push({b,g,cv,ct,sg,last:-1});}
   // doors: lacquered iron gates that drop down from the lintel
   for(const b of BOXES){if(b.door==null)continue;const g=new THREE.Group();const gate=new THREE.Group();
-    const p=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d*.6),surf('rust',0x8a3a24,{metal:.45,rough:.5}));p.position.y=-b.h/2;gate.add(p);
-    const sx=b.w>b.d,n=Math.max(2,Math.round((sx?b.w:b.d)/.8));for(let i=0;i<n;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(sx?.08:b.w+.04,b.h,sx?b.d*.8:.08),surf(null,0x2a1a12,{metal:.6,rough:.4}));const t=(i+.5)/n-.5;r.position.set(sx?t*b.w:0,-b.h/2,sx?0:t*b.d);gate.add(r);}
+    const tmp=T.maple&&typeof TEMPLE!=='undefined';const p=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d*.6),tmp?TEMPLE.gateMat():surf('rust',0x8a3a24,{metal:.45,rough:.5}));p.position.y=-b.h/2;gate.add(p);
+    const sx=b.w>b.d,n=Math.max(2,Math.round((sx?b.w:b.d)/.8));if(!tmp)for(let i=0;i<n;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(sx?.08:b.w+.04,b.h,sx?b.d*.8:.08),surf(null,0x2a1a12,{metal:.6,rough:.4}));const t=(i+.5)/n-.5;r.position.set(sx?t*b.w:0,-b.h/2,sx?0:t*b.d);gate.add(r);}
     gate.position.y=b.h;g.add(gate);
     const lin=new THREE.Mesh(new THREE.BoxGeometry(sx?b.w+.4:b.w+.3,.5,sx?b.d+.3:b.d+.4),surf('wood',0x5e2a18));lin.position.y=b.h+.25;g.add(lin);
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0x50ff80}));lamp.position.set(0,b.h+.6,0);g.add(lamp);
@@ -299,7 +303,7 @@ function buildMaple(T,R){
   geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
   const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.9,depthWrite:false}));pts.frustumCulled=false;mapGroup.add(pts);mapGroup.userData.leaves=pts;
 }
-function gimVisUpdate(dt){if(!mapGroup)return;const t=performance.now()/1000;
+function gimVisUpdate(dt){if(!mapGroup)return;const t=performance.now()/1000;if(mapGroup.userData.tick)mapGroup.userData.tick(dt);
   const L=mapGroup.userData.leaves;if(L){const p=L.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*(.5+(i%7)*.08);let x=p.getX(i)+Math.sin(t*1.3+i)*dt*.5+dt*.3;if(y<0){y=9;x=(Math.random()-.5)*MW*2;p.setZ(i,(Math.random()-.5)*MDp*2);}if(x>MW)x=-MW;p.setXY(i,x,y);}p.needsUpdate=true;}
   const U=mapGroup.userData.gim;if(!U)return;
   U.brk.forEach(o=>{const on=o.b.y1>0;o.g.visible=on;if(on){const k=1-o.b.hp/o.b.hp0;const s=Math.round(k*6);if(s!==o.last){o.last=s;const x=o.cv.getContext('2d');x.clearRect(0,0,128,128);x.strokeStyle='rgba(30,18,10,.85)';x.lineWidth=2.5;
@@ -325,7 +329,9 @@ function applyShadowSettings(){
   const q=gfxQual();
   renderer.shadowMap.enabled=q!=='low';
   sun.castShadow=q!=='low';
-  const sc=sun.shadow.camera;sc.left=-MW-4;sc.right=MW+4;sc.top=MDp+4;sc.bottom=-MDp-4;sc.near=1;sc.far=180;sc.updateProjectionMatrix();
+  const sc=sun.shadow.camera;sc.left=-MW-4;sc.right=MW+4;sc.top=MDp+4;sc.bottom=-MDp-4;sc.near=1;sc.far=180;
+  if(visMapId==='maple'){const d=sun.position.clone().normalize(),r=new THREE.Vector3(0,1,0).cross(d).normalize(),u=d.clone().cross(r);sun.position.copy(d).multiplyScalar(110);let a=0,b=-1e9,c=1e9;for(const x of[-1,1])for(const z of[-1,1])for(const y of[0,9]){const p=new THREE.Vector3(x*(MW+1),y,z*(MDp+1));a=Math.max(a,Math.abs(p.dot(r)));b=Math.max(b,p.dot(u));c=Math.min(c,p.dot(u));}sc.left=-a;sc.right=a;sc.top=b;sc.bottom=c;sc.near=20;sc.far=230;}
+  sc.updateProjectionMatrix();
   sun.shadow.mapSize.set(q==='high'?2048:1536,q==='high'?2048:1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
   renderer.shadowMap.autoUpdate=q==='high';renderer.shadowMap.needsUpdate=true;
