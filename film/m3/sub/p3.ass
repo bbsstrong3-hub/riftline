@@ -1,0 +1,44 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 816
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Noto Sans CJK KR,50,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.4,1.2,2,40,40,50,1
+Style: P,Black Han Sans,46,&H00FFFFFF,&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,2,0,1,3,1,1,122,40,160,1
+Style: C,Black Han Sans,104,&H00FFFFFF,&H00FFFFFF,&H90000000,&H80000000,0,0,0,0,100,100,10,0,1,2,0,5,40,40,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:10.26,0:00:14.07,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}십 년을 기다렸다. 하늘 요새, 심판.
+Dialogue: 0,0:00:22.33,0:00:24.97,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}주포 한 발이면, 도시 하나가 사라지지.
+Dialogue: 0,0:00:32.20,0:00:34.11,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}도시에는, 사람이 있다.
+Dialogue: 0,0:00:36.07,0:00:36.96,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}그래서?
+Dialogue: 0,0:00:42.77,0:00:44.31,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}명령을, 확인했다.
+Dialogue: 0,0:00:45.79,0:00:46.69,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}착하지.
+Dialogue: 0,0:00:49.53,0:00:51.98,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}나는, 무엇을 위해 만들어졌지?
+Dialogue: 0,0:00:53.63,0:00:55.63,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}이기기 위해서. 그것뿐이다.
+Dialogue: 0,0:01:10.27,0:01:14.51,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}작전은 간단하다. 도시를 지키고, 저 배를 떨어뜨린다.
+Dialogue: 0,0:01:15.38,0:01:16.92,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}간단? 그게?
+Dialogue: 0,0:01:17.69,0:01:19.84,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}다섯이서 군대를 막는 거지.
+Dialogue: 0,0:01:21.01,0:01:22.75,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}와. 신난다.
+Dialogue: 0,0:01:24.03,0:01:25.95,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}죽으면, 나한테 혼난다.
+Dialogue: 0,0:01:30.84,0:01:34.64,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}우린 크게 한 번 졌다. 내일은, 이긴다.
+Dialogue: 0,0:01:50.65,0:01:52.31,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}케이알! 하이파이브!
+Dialogue: 0,0:01:53.78,0:01:55.28,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}이건, 무슨 공격이지?
+Dialogue: 0,0:01:56.34,0:01:58.76,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}공격 아니야! 손바닥 쳐!
+Dialogue: 0,0:02:01.86,0:02:03.27,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}아야! 내 손!
+Dialogue: 0,0:02:38.05,0:02:41.22,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}안 자? 아, 로봇은 안 자지.
+Dialogue: 0,0:02:43.50,0:02:44.74,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}꿈은, 꾼다.
+Dialogue: 0,0:02:46.49,0:02:47.39,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}무슨 꿈?
+Dialogue: 0,0:02:49.14,0:02:52.72,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}불 속에서, 누가 부른다. 그래서, 간다.
+Dialogue: 0,0:02:55.08,0:02:56.93,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}그거… 나야.
+Dialogue: 0,0:03:04.97,0:03:06.51,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}넌, 안 무서워?
+Dialogue: 0,0:03:08.47,0:03:10.92,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}무섭다는 게 뭔지, 배우는 중이다.
+Dialogue: 0,0:03:12.88,0:03:15.42,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}난 무서워. 널 또 잃을까 봐.
+Dialogue: 0,0:03:17.69,0:03:20.50,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}약속하지. 네가 부르면, 돌아온다.
+Dialogue: 0,0:03:22.28,0:03:25.14,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}진짜지? 그럼, 손가락 걸어.
+Dialogue: 0,0:03:26.21,0:03:27.10,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}손가락?
+Dialogue: 0,0:03:29.49,0:03:31.65,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}약속할 땐, 이렇게 하는 거야.
+Dialogue: 0,0:04:14.14,0:04:16.06,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}출항하라! 심판의 날이다!
