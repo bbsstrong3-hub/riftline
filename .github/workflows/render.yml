@@ -1,0 +1,50 @@
+name: film render
+on:
+  push:
+    branches: [film]
+    paths: ['film/job.json']
+permissions:
+  contents: write
+concurrency:
+  group: film-render
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+      tag: ${{ steps.p.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: film/job.json, sparse-checkout-cone-mode: false}
+      - id: p
+        run: |
+          python3 -c "import json;J=json.load(open('film/job.json'));print('list='+json.dumps(list(range(len(J['jobs'])))));print('tag='+J['tag'])" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        k: ${{ fromJson(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: tools
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers ffmpeg) >/dev/null 2>&1 &
+          pip install --break-system-packages -q playwright aiohttp &
+          git clone -q --depth 1 --branch main https://github.com/$GITHUB_REPOSITORY film/rl &
+          wait
+          sudo mkdir -p /home/claude; sudo ln -sfn "$GITHUB_WORKSPACE/film" /home/claude/film
+      - name: draw
+        env:
+          FGL: vk
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.json
+        run: cd /home/claude/film && python3 farm_rend.py ${{ matrix.k }} 2>&1 | grep -v '^[0-9]*:' | tail -60
+      - name: send back
+        run: |
+          cd film/out && git init -q -b "film-out-${{ needs.plan.outputs.tag }}-${{ matrix.k }}" . && git config user.name film-bot && git config user.email film-bot@users.noreply.github.com
+          git add -A . && git commit -qm "film pieces" && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD
