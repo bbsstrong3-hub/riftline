@@ -2,7 +2,7 @@
 'use strict';
 (function(){
 const {lerp,ss,sat,E,A,cam}=F.hp;const B=F.base;
-F.moreCh=["ch_trail","ch_bulwark","ch_titan",'ch_sable','ch_raven','ch_warden','ch_sentry',skinModelKey('wraith','hunter')].concat(F.SET==='B'?[]:[]);
+F.moreCh=["ch_trail","ch_bulwark","ch_titan",'ch_sable','ch_raven','ch_warden','ch_sentry',skinModelKey('wraith','hunter')].concat(F.SET==='C'?['ch_bolt','ch_skye','ch_orbit','ch_forge','ch_lumen','ch_ember']:[]);
 F.stage=async()=>{const base=F.SET==='B';
   A.nova=F.Actor('nova',{gun:'wraith',skin:'hunter'});A.spec=F.Actor('specter',{gun:'wraith'});A.bast=F.Actor('bastion',{gun:'viper'});A.med=F.Actor('medic',{gun:'wasp'});A.kr=F.Actor('kr2',{scale:1.25});A.mec=F.Actor('mecop',{scale:1.32});
   if(base)A.en=['sable','raven','warden','sentry','raven','sable'].map(a=>F.Actor(a,{gun:'lance'}));F.drone=F.mkDrone();F.mis=[];
