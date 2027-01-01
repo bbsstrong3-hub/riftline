@@ -1,0 +1,99 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 816
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Noto Sans CJK KR,50,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.4,1.2,2,40,40,50,1
+Style: P,Black Han Sans,46,&H00FFFFFF,&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,2,0,1,3,1,1,122,40,160,1
+Style: C,Black Han Sans,104,&H00FFFFFF,&H00FFFFFF,&H90000000,&H80000000,0,0,0,0,100,100,10,0,1,2,0,5,40,40,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:04.67,0:00:08.41,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}전 병력에 알린다. 침입자를, 한 놈도 내보내지 마라.
+Dialogue: 0,0:00:09.38,0:00:10.74,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}우리 얘기 같은데?
+Dialogue: 0,0:00:11.59,0:00:13.91,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}출구는 격납고, 하나뿐이다.
+Dialogue: 0,0:00:14.96,0:00:17.10,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}거기까지 적이 몇인데!
+Dialogue: 0,0:00:20.48,0:00:21.98,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}길은, 내가 연다.
+Dialogue: 0,0:00:33.84,0:00:35.85,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}라면 다 됐다! 젓가락 들어!
+Dialogue: 0,0:00:36.56,0:00:39.04,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}전쟁 전날에, 라면이냐.
+Dialogue: 0,0:00:39.72,0:00:43.05,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}그러니까 라면이지! 최고의 한 그릇!
+Dialogue: 0,0:00:48.21,0:00:50.38,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}맛있다는 건, 무슨 느낌이지?
+Dialogue: 0,0:00:51.93,0:00:55.37,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}음… 따뜻하고, 또 먹고 싶은 거.
+Dialogue: 0,0:00:59.13,0:01:03.00,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}그럼, 안다. 지금 여기가, 맛있다.
+Dialogue: 0,0:01:04.33,0:01:06.04,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}뭐야, 그게!
+Dialogue: 0,0:01:07.68,0:01:10.60,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}이기고 와서, 또 먹자. 명령이다.
+Dialogue: 0,0:01:11.06,0:01:12.09,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}네, 대장!
+Dialogue: 0,0:02:25.03,0:02:26.85,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}걱정 마. 혼자가 아니다.
+Dialogue: 0,0:02:45.00,0:02:48.68,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}이게 터지면, 도시만이 아니야. 나라가… 사라져.
+Dialogue: 0,0:02:50.09,0:02:52.78,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}방법이 있을 거야! 메딕, 뭐라도 해 봐!
+Dialogue: 0,0:03:02.70,0:03:05.47,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}이 폭발은, 보이드만 삼킬 수 있다.
+Dialogue: 0,0:03:06.83,0:03:08.44,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}무슨… 뜻이야.
+Dialogue: 0,0:03:09.99,0:03:11.76,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}내가, 안고 올라간다.
+Dialogue: 0,0:03:12.76,0:03:13.80,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}안 돼!
+Dialogue: 0,0:03:14.75,0:03:18.01,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H55B8FF&}매캅  {\fs50\c&HFFFFFF&}내가 가겠다. 난, 나쁜 짓만 했다.
+Dialogue: 0,0:03:19.95,0:03:23.40,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}그래서, 네가 남아야 한다. 이제, 지켜라.
+Dialogue: 0,0:03:28.23,0:03:29.97,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HE8E0A0&}시스템  {\fs50\c&HFFFFFF&}경고. 위험합니다.
+Dialogue: 0,0:03:46.24,0:03:47.28,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H55B8FF&}매캅  {\fs50\c&HFFFFFF&}하아앗!
+Dialogue: 0,0:03:47.49,0:03:48.55,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}하아앗!
+Dialogue: 0,0:04:05.21,0:04:06.88,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HE8E0A0&}시스템  {\fs50\c&HFFFFFF&}폭발까지, 1분.
+Dialogue: 0,0:04:08.73,0:04:12.00,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}야… 기름 한 통, 사 주기로 했잖아.
+Dialogue: 0,0:04:13.65,0:04:15.14,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}외상으로, 달아 둬.
+Dialogue: 0,0:04:19.89,0:04:22.42,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}함께 싸워서… 영광이었다.
+Dialogue: 0,0:04:24.09,0:04:25.45,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}나도다. 대장.
+Dialogue: 0,0:04:27.11,0:04:29.40,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}넌… 내 최고의 작품이야.
+Dialogue: 0,0:04:30.94,0:04:32.96,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}작품 말고. 친구로 하자.
+Dialogue: 0,0:04:34.64,0:04:38.93,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}널 만들 때, 제일 먼저 넣은 게 뭔지 알아? 집에 돌아오는 길이야.
+Dialogue: 0,0:04:41.00,0:04:42.02,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}잊지 않겠다.
+Dialogue: 0,0:04:50.29,0:04:53.33,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}약속했잖아! 부르면… 온다며!
+Dialogue: 0,0:04:55.20,0:04:57.39,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}그러니까. 크게, 불러 줘.
+Dialogue: 0,0:04:59.44,0:05:00.47,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}바보야…
+Dialogue: 0,0:05:07.93,0:05:09.61,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}혼자가 아니다. 노바.
+Dialogue: 0,0:05:15.58,0:05:18.33,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}KR3.0. 마지막 임무.
+Dialogue: 0,0:05:19.29,0:05:20.83,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}모두를, 구한다.
+Dialogue: 0,0:05:24.29,0:05:25.18,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알!
+Dialogue: 0,0:05:42.75,0:05:44.57,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7FC8F0&}KR1.0  {\fs50\c&HFFFFFF&}걱정 마. 혼자가 아니다.
+Dialogue: 0,0:05:46.34,0:05:48.00,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}케이알! 하이파이브!
+Dialogue: 0,0:05:49.44,0:05:53.67,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}케이알! 이거 끝나면, 내가 기름 한 통 쏜다! 제일 비싼 걸로!
+Dialogue: 0,0:05:54.23,0:05:56.39,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}약속할 땐, 이렇게 하는 거야.
+Dialogue: 0,0:05:58.63,0:05:59.53,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H55B8FF&}매캅  {\fs50\c&HFFFFFF&}형…
+Dialogue: 0,0:06:01.95,0:06:04.77,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}약속하지. 네가 부르면, 돌아온다.
+Dialogue: 0,0:06:13.85,0:06:15.55,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}별이… 많다.
+Dialogue: 0,0:06:18.32,0:06:20.88,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}노바. 이제, 안 무섭다.
+Dialogue: 0,0:06:22.44,0:06:24.19,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFF9AD0&}KR3.0  {\fs50\c&HFFFFFF&}불러 줘서… 고맙다.
+Dialogue: 0,0:06:48.04,0:06:51.21,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HD8D8D8&}뉴스  {\fs50\c&HFFFFFF&}기적입니다. 도시가… 무사합니다.
+Dialogue: 0,0:07:16.67,0:07:20.94,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알. 여기는 노바. 들리면, 대답해.
+Dialogue: 0,0:07:27.69,0:07:30.53,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}오늘도… 대답이 없네.
+Dialogue: 0,0:07:40.40,0:07:44.91,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}노바. 벌써 사흘째다. 조금은, 쉬어라.
+Dialogue: 0,0:07:46.38,0:07:49.10,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}안 쉬어. 걔는, 나 안 버렸어.
+Dialogue: 0,0:08:25.23,0:08:28.18,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}야, 매캅! 그거 말고! 옆에 거!
+Dialogue: 0,0:08:33.09,0:08:35.36,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}알아! 자랑하지 마!
+Dialogue: 0,0:09:20.80,0:09:23.41,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}하나 더, 끓였어. 걔 거.
+Dialogue: 0,0:09:29.46,0:09:30.74,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}식기 전에, 와라.
+Dialogue: 0,0:09:43.11,0:09:45.55,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알. 도시, 거의 다 고쳤어.
+Dialogue: 0,0:09:47.12,0:09:48.97,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}스펙터가, 기름도 사 왔고.
+Dialogue: 0,0:09:51.44,0:09:52.79,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}제일 비싼 걸로.
+Dialogue: 0,0:09:54.64,0:09:56.37,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}사람들이, 네 얘기만 해.
+Dialogue: 0,0:09:58.03,0:10:00.70,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}난… 매일 부르고 있어. 크게.
+Dialogue: 0,0:10:03.04,0:10:05.16,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H55B8FF&}매캅  {\fs50\c&HFFFFFF&}이 자리는, 내가 지킨다.
+Dialogue: 0,0:10:07.11,0:10:08.92,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}가자. 할 일이 많다.
+Dialogue: 0,0:10:14.16,0:10:15.64,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알! 들리지!
+Dialogue: 0,0:10:24.32,0:10:26.13,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}혼자가 아니야. 그치?
+Dialogue: 0,0:12:29.14,0:12:30.03,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFD66F&}KR2.0  {\fs50\c&HFFFFFF&}노바…?
+Dialogue: 1,0:08:46.14,0:08:50.34,P,,0,0,0,,{\fad(350,400)}도시\N{\fnNoto Sans CJK KR\fs24\b1\fsp1\c&HFFECE2&}한 달 뒤
+Dialogue: 2,0:10:38.61,0:10:43.31,C,,0,0,0,,{\fad(700,700)\an5\pos(960,300)\fs150\fsp14}RIFTLINE\N{\fs62\fsp6\c&HB8E8FF&}더 무비
+Dialogue: 2,0:10:43.91,0:10:48.71,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}기획 · 제작\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}박준희
+Dialogue: 2,0:10:49.21,0:10:54.01,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}이야기\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}박준희 · Claude
+Dialogue: 2,0:10:54.51,0:10:59.31,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}연출 · 애니메이션 · 프로그램\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}Claude
+Dialogue: 2,0:10:59.81,0:11:05.31,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}나온 이들\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}노바 · 바스티온 · 스펙터 · 메딕
+Dialogue: 2,0:11:05.81,0:11:11.51,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}로봇 형제\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}KR1.0 · KR2.0 오메가 · KR3.0 보이드 얼티밋 · 매캅 1.0
+Dialogue: 2,0:11:12.01,0:11:16.91,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}그리고\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}사령관 · 병사들 · 꼬마 · 도시 사람들
+Dialogue: 2,0:11:17.41,0:11:22.31,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}목소리\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}AI 음성 (ElevenLabs)
+Dialogue: 2,0:11:22.81,0:11:29.11,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}3D 모델\N{\fs12} \N{\b1\fs34\fsp0\c&HFFFFFF&}Meshy AI  ·  Microsoft Rocketbox (MIT)  ·  Mixamo X Bot\NPoly Haven (CC0)  ·  3D Model Haven (CC0)  ·  M4A1: TORI106 (CC BY 4.0, 크기 조정)
+Dialogue: 2,0:11:29.61,0:11:35.31,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}움직임\N{\fs12} \N{\b1\fs34\fsp0\c&HFFFFFF&}Quaternius 애니메이션 (CC0)  ·  격투와 비행은 직접 만듦
+Dialogue: 2,0:11:35.81,0:11:41.51,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}하늘 · 재질 · 불꽃\N{\fs12} \N{\b1\fs34\fsp0\c&HFFFFFF&}Poly Haven  ·  Unity Labs  ·  Kenney (모두 CC0)
+Dialogue: 2,0:11:42.01,0:11:50.11,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}음악 (OpenGameArt, CC0)\N{\fs12} \N{\b1\fs34\fsp0\c&HFFFFFF&}Ending Scene  ·  The Field of Dreams  ·  Emotional Piano  ·  Hero Reprise  ·  The Hope  ·  Inevitable\NA Legend Will Rise  ·  Outworld  ·  Corrupted Minds  ·  War Theme  ·  The Last Stand  ·  Storm Chasers\NThe Sad Battle  ·  Final Stand  ·  New Sunrise  ·  The Beautiful Swan  ·  End of the Trip  외
+Dialogue: 2,0:11:50.61,0:11:55.31,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}효과음\N{\fs12} \N{\b1\fs34\fsp0\c&HFFFFFF&}Kenney  ·  OpenGameArt  ·  VSCO 2 CE (모두 CC0)
+Dialogue: 2,0:11:57.11,0:12:02.91,P,,0,0,0,,{\fad(500,500)\an1\pos(118,724)\fnNoto Sans CJK KR\b1\fs31\fsp1\c&H8FD8FF&}고마운 사람\N{\fs12} \N{\fnBlack Han Sans\b0\fs60\fsp1\c&HFFFFFF&}RIFTLINE을 같이 해 준 모두
+Dialogue: 2,0:12:04.31,0:12:10.31,C,,0,0,0,,{\fad(900,1200)\an5\pos(960,330)\fs72\fsp3}끝까지 봐 줘서, 고마워.

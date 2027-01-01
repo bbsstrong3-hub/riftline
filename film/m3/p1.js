@@ -6,7 +6,7 @@ const Zn=21.9;const red=(t,L,s)=>{};
 F.scene('1a','B',{m:'alarm',kr:'gold',mus:'alarm',amb:'alarm',side:1,cd:180,t0:3},$=>{
   // 붉은 눈들이 켜짐
   for(let i=0;i<11;i++)$.at('r'+i,1.6-Math.floor(i/3)*3.1,33.5+(i%3)*2.75,-90,{});
-  $.s(4.2,{c:[[6.6,1.1,35.0],[5.2,1.35,35.6]],a:[[-1,1.8,36.2],[-2,1.9,36.2]],f:[36,33]},{x:[X.fade(0,1.0,{in:1}),{f:(t,L,s)=>{for(let i=0;i<11;i++){const k=ss(.9+i*.13,1.05+i*.13,t),u=F.who('r'+i).dmg;u.acc.value.multiplyScalar(k);u.eye.value.multiplyScalar(k);}}}],ev:[[0,'siren',{t1:9}],[.9,'powerup',{}]]});
+  $.s(4.2,{c:[[6.6,1.1,35.0],[5.2,1.35,35.6]],a:[[-1,1.8,36.2],[-2,1.9,36.2]],f:[36,33]},{x:[{f:(t,L,s)=>{for(let i=0;i<11;i++){const k=ss(.5+i*.13,0.65+i*.13,t),u=F.who('r'+i).dmg;u.acc.value.multiplyScalar(k);u.eye.value.multiplyScalar(k);}}}],ev:[[0,'siren',{t1:9}],[.5,'powerup',{}]]});
   for(let i=0;i<11;i++)$.off('r'+i);
   $.at('kr',0,-20.3,180,{ring:.9}).at('nova',-1.75,-17.3,180,{g:0}).at('bast',1.6,-17.0,180,{g:0}).at('spec',3.3,-18.5,188,{g:0}).at('med',-3.5,-18.4,172,{g:0});
   $.say([['A01',.5]],{c:[[5.6,3.3,-12.9],[4.4,2.7,-13.5]],a:[[-.5,1.5,-19.0],[-.4,1.5,-18.8]],f:[36,33]},{one:{nova:{look:[2,4.5,-10]},bast:{look:[-3,4.5,-10]},spec:{look:[0,4.5,-9]},med:{look:[2,4.5,-10]},kr:{look:[0,5,-10],lk:.6}},post:.6});
