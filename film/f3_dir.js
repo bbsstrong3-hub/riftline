@@ -4,7 +4,7 @@
 const H=F.hp,{lerp,ss,rg,sat,E,N,S,D,A,act,FP,kj,mecEyes,burst,kickAt,fire,shootPose,clash,fill}=H,T3=THREE,K=F.key,add=F.vadd;
 const X=F.X={};F.SC=[];F.LN=F.LN||{};
 const W2A=F.W2A={n:'nova',b:'bast',s:'spec',d:'med',o:'kr',k:'kr',v:'kr','1':'kr',M:'mec',m:'mec',N:'mec',c:'cmd',e:'e0'};
-const HT=F.HT={nova:1.58,spec:1.60,bast:1.60,med:1.60,cmd:1.62,kr:2.02,mec:2.14};const WD={kr:1.25,mec:1.32};
+const HT=F.HT={nova:1.58,spec:1.60,bast:1.60,med:1.60,cmd:1.62,kr:2.02,mec:2.14};const WD=F.WD={kr:1.25,mec:1.32};
 const ht=k=>HT[k]||(k[0]==='r'?2.14:1.6),wd=k=>WD[k]||(k[0]==='r'?1.32:1);
 const who=F.who=k=>A[k]&&!Array.isArray(A[k])?A[k]:k[0]==='e'?A.en&&A.en[+k.slice(1)]:k[0]==='r'?F.army&&F.army[+k.slice(1)]:k[0]==='c'?F.civ&&F.civ[+k.slice(1)]:null;
 const sd=k=>{let n=0;for(const c of k)n=n*7+c.charCodeAt(0);return n%97;};
@@ -57,7 +57,7 @@ function body(k,s,t,T){const a=who(k),q=s.st[k];if(!a||q.a==='none'||s.skip&&s.s
   if(FP[q.a]||q.a.startsWith('m:')){act(a,0,[[0,q.a],[9,q.a]],[p[0],p[1]+br*.004,p[2]],P.yaw+br*.4,{tilt:q.tilt||[br*.35,0,0]});if(a.c.gun&&!q.g)a.c.gun.visible=false;return;}
   if(q.a==='clip'){a.show().pose({p,yaw:P.yaw,clip:[[q.c,(q.ct==null?T:t*(q.cr||1)+q.ct),1]],sp:q.sp,tilt:q.tilt});if(a.c.gun&&!q.g)a.c.gun.visible=false;return;}
   const ge=(!g&&!(k==='kr'||k==='mec'))?tw*.85:0,cl=ge>0?[['Talk',T+sk*.2,ge],['Idle',T+sk*.3,1-ge]]:[['Idle',T+sk*.3,1]];
-  if(k==='kr'||k==='mec'||k[0]==='r'){if(k==='kr')act(a,0,[[0,'stand'],[9,'stand']],[p[0],p[1]+br*.004,p[2]],P.yaw,{tilt:[br*.4,0,0]});else a.show().pose({p,yaw:P.yaw,clip:[['Idle',T*.6+sk*.3,1]]});return;}
+  if(k==='kr'||k==='k1'||k==='mec'||k[0]==='r'){if(k==='kr'||k==='k1')act(a,0,[[0,'stand'],[9,'stand']],[p[0],p[1]+br*.004,p[2]],P.yaw,{tilt:[br*.4,0,0]});else a.show().pose({p,yaw:P.yaw,clip:[['Idle',T*.6+sk*.3,1]]});return;}
   a.show().pose({p,yaw:P.yaw,clip:cl,sp:q.sp,gun:g?{yaw:P.yaw+(q.gy==null?14:q.gy),pitch:q.gp==null?-6:q.gp,low:q.low==null?.95:q.low}:null});if(a.c.gun&&!q.g)a.c.gun.visible=false;}
 function head(k,s,t,T){const a=who(k),q=s.st[k];if(!a||q.a==='none'||s.dead[k]||s.skip&&s.skip[k])return;const sk=sd(k),[w,e]=talk(k,s,t);const L=lookAt(q,s,t);if(L)a.look(L,q.lk==null?.85:q.lk,q.lm);const z=q.still?0:1;
   a.head([z*(-e*4.2+N(T*.7+sk,1)*1.5+w*2.2*N(T*2.6+sk,2))+(q.hd?q.hd[0]:0),z*(N(T*.5+sk,2)*2.4+w*2.6*N(T*1.7+sk,3))+(q.hd?q.hd[1]:0),z*(N(T*.4+sk,5)*1.2+w*2.0*N(T*1.3+sk,7))+(q.hd?q.hd[2]:0)]);

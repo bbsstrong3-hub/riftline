@@ -53,6 +53,7 @@ jobs:
           ok() { test -f /usr/share/vulkan/icd.d/lvp_icd.json && ffmpeg -version >/dev/null 2>&1; }
           for i in 1 2 3 4; do ok && break; timeout 120 sudo apt-get update -qq -o Acquire::http::Timeout=15 -o Acquire::Retries=3; timeout 200 sudo apt-get install -y -qq -f mesa-vulkan-drivers ffmpeg; done
           wait; ok && echo tools ok
+          mkdir -p ~/.fonts && cp film/fontsdir/* ~/.fonts/ && fc-cache -f && fc-list | grep -ci "han sans"
           sudo mkdir -p /home/claude; sudo ln -sfn "$GITHUB_WORKSPACE/film" /home/claude/film
       - name: draw
         env:
