@@ -2,7 +2,7 @@
 <script>
 /* Always the newest version. GitHub lets a browser keep this page for ten minutes, so an update could stay invisible.
    This asks for the current version number past every cache; if this copy is older, it loads the new one. An open tab checks again when you come back to it, but never during a match or in a party. */
-(function(){var V='aa4307f2dd',N='',wait=0;if(V.charAt(0)==='@')return;
+(function(){var V='b7e28479fa',N='',wait=0;if(V.charAt(0)==='@')return;
   function busy(){try{var a=document.activeElement;return typeof M!=='undefined'&&!!M||typeof NET!=='undefined'&&!!NET.party||!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value);}catch(e){return false;}}
   function go(){wait=0;if(busy()){wait=setTimeout(go,4000);return;}location.replace(location.pathname+'?v='+N+location.hash);}
   function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=t.trim();if(!/^[0-9a-f]{10}$/.test(t))return;
@@ -945,29 +945,29 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <!-- site version: one open server for everybody who has this site open, browser to browser (PeerJS is inside p2p.js); accounts work on every device (locked copies on public storage servers) -->
 <script src="p2p.js?v=50d9f43e"></script>
-<script src="js/data.js?v=24aa4abb" charset="utf-8"></script>
+<script src="js/data.js?v=0dd0cd78" charset="utf-8"></script>
 <script src="js/core.js?v=36bd4960" charset="utf-8"></script>
 <script src="lib/GLTFLoader.js?v=7aba93fd"></script>
 <script src="lib/SkeletonUtils.js?v=f990a75a"></script>
 <script src="js/render.js?v=4cd6cb5a" charset="utf-8"></script>
 <script src="js/mapvis.js?v=62814665" charset="utf-8"></script>
 <script src="js/temple.js?v=f1398502" charset="utf-8"></script>
-<script src="js/bunker.js?v=4a23d59f" charset="utf-8"></script>
+<script src="js/bunker.js?v=d8cbfe05" charset="utf-8"></script>
 <script src="js/vfx.js?v=60136b91" charset="utf-8"></script>
 <script src="js/assets.js?v=ca80a78b" charset="utf-8"></script>
 <script src="js/bali.js?v=dfc139de" charset="utf-8"></script>
-<script src="js/game.js?v=ce62ccdb" charset="utf-8"></script>
+<script src="js/game.js?v=e64ea6a8" charset="utf-8"></script>
 <script src="js/ai.js?v=32f357d7" charset="utf-8"></script>
 <script src="js/kills.js?v=ac1d4dbd" charset="utf-8"></script>
 <script src="js/net.js?v=924894bb" charset="utf-8"></script>
-<script src="js/ui.js?v=94e4d428" charset="utf-8"></script>
+<script src="js/ui.js?v=21f8ffe9" charset="utf-8"></script>
 <script src="js/shop.js?v=78f1eea0" charset="utf-8"></script>
 <script src="js/gunfx.js?v=cd7a9dcb" charset="utf-8"></script>
 <script src="js/skinfx.js?v=f30fb6e3" charset="utf-8"></script>
 <script src="js/fxhook.js?v=02e6e0f6" charset="utf-8"></script>
-<script src="js/abilfx.js?v=20082a12" charset="utf-8"></script>
+<script src="js/abilfx.js?v=8a71c90d" charset="utf-8"></script>
 <script src="js/onboard.js?v=66bdadb3" charset="utf-8"></script>
-<script src="js/main.js?v=c4ea7778" charset="utf-8"></script>
+<script src="js/main.js?v=57bc7402" charset="utf-8"></script>
 <script src="js/voice.js?v=348c7102" charset="utf-8"></script>
 
 <script>

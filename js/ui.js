@@ -1019,7 +1019,7 @@ function admHost(){return M&&(M.isHost||!M.net);}
 function admDraw(){const p=$('admGPan');if(!p||!M||!M.me)return;const me=M.me,h=admHost();const B=(k,n,dis)=>'<button class="sb'+(dis?' ghost':'')+'" data-ad="'+k+'" style="width:100%;margin:3px 0"'+(dis?' disabled':'')+'>'+n+'</button>';
   p.innerHTML='<b style="color:#ffd36a">👑 관리자</b><div class="note" style="margin:4px 0 6px">'+(h?'이 경기 주인이라 전부 쓸 수 있어요':'다른 사람 경기라 나에 대한 것만 돼요')+'</div>'+
     B('god',(me._god?'무적 끄기':'무적 켜기'))+B('spd',(me._aspd?'빠른 이동 끄기':'빠른 이동 1.5배'))+B('fill','스킬·궁극기 전부 충전')+B('ammo','탄약 가득')+B('cash','크레딧 9000')+B('heal','체력·방어구 가득')+B('rev','지금 자리에서 부활',me.alive)+
-    B('reveal','적 위치 10초 표시')+B('killall','적 전원 처치',!h)+B('time','라운드 시간 +60초',!h)+B('win','이번 라운드 우리 팀 승리',!h)+B('bots','적 봇 멈춤 '+(M._admFreeze?'풀기':'켜기'),!h);}
+    B('reveal','적 위치 10초 표시')+B('killall','적 전원 처치',!h)+B('time','라운드 시간 +60초',!h)+B('win','이번 라운드 우리 팀 승리',!h)+B('bots','적 봇 멈춤 '+(M._admFreeze?'풀기':'켜기'),!h)+(M.mtr?B('mtr',M.mtr.up?'박격포 포탄 채우기':'박격포 지금 고치기',!h):'');}
 function admDo(k){const me=M&&M.me;if(!me||!acc||!acc.admin)return;const h=admHost();
   if(k==='god'){me._god=!me._god;toast(me._god?'무적 켜짐':'무적 꺼짐');}
   else if(k==='spd'){me._aspd=!me._aspd;}
@@ -1033,6 +1033,7 @@ function admDo(k){const me=M&&M.me;if(!me||!acc||!acc.admin)return;const h=admHo
   else if(k==='killall'){let n=0;for(const e of M.ents)if(e.alive&&e.team!==me.team&&owned(e)){damageEnt(e,9999,'head',me.id,null,'관리자');n++;}toast(n?'적 '+n+'명 처치':'처치할 수 있는 적이 없어요');}
   else if(k==='time'){M.timer+=60;toast('라운드 시간 +60초');}
   else if(k==='win'){if(M.phase==='live'||M.phase==='buy'){endRound(me.team,'admin');toast('라운드 승리 처리');}}
+  else if(k==='mtr'){if(M.mtr){gimEv(me,{k:'mup'});toast('박격포를 고쳤어요');}}
   else if(k==='bots'){M._admFreeze=!M._admFreeze;toast(M._admFreeze?'적 봇 멈춤':'적 봇 다시 움직임');}}
 setInterval(()=>{try{admPanel();}catch(e){}},1000);
 $('pauseBtn').addEventListener('click',togglePause);$('resumeBtn').addEventListener('click',togglePause);
@@ -1105,6 +1106,8 @@ function drawMini(){
     if(!e.alive){if(e.deathT<12){mg.strokeStyle=ally?'rgba(98,211,219,.6)':'rgba(255,79,123,.6)';mg.lineWidth=2;const x=mx(e.x),y=mz(e.z);mg.beginPath();mg.moveTo(x-5,y-5);mg.lineTo(x+5,y+5);mg.moveTo(x+5,y-5);mg.lineTo(x-5,y+5);mg.stroke();}continue;}
     if(ally){mg.fillStyle=hex(AG(e.agent).color);mg.beginPath();mg.arc(mx(e.x),mz(e.z),6,0,7);mg.fill();mg.strokeStyle='#0d131a';mg.lineWidth=1.5;mg.stroke();}
     else if(M.now-e.spotT<1.2||M.now<e.revealT){mg.fillStyle='#ff4f7b';mg.beginPath();mg.arc(mx(e.x),mz(e.z),7,0,7);mg.fill();}}
+  if(M.mtr){const q=M.mtr,x=mx(q.x),y=mz(q.z);mg.fillStyle=q.up?'#5fe4ff':'rgba(190,180,168,.75)';mg.strokeStyle='#0d131a';mg.lineWidth=2;mg.beginPath();mg.arc(x,y,7,0,7);mg.fill();mg.stroke();mg.strokeStyle=q.up?'#5fe4ff':'rgba(190,180,168,.75)';mg.lineWidth=4;mg.beginPath();mg.moveTo(x,y);mg.lineTo(x-Math.sin(q.up?q.vy:.9)*13,y-Math.cos(q.up?q.vy:.9)*13);mg.stroke();if(q.up){const r=11+3*Math.sin(M.now*5);mg.globalAlpha=.6;mg.lineWidth=2;mg.beginPath();mg.arc(x,y,r,0,7);mg.stroke();mg.globalAlpha=1;}
+    q.sh.forEach(s=>{if(s.team!==M.me.team&&!s.w)return;mg.strokeStyle='#ff7a30';mg.lineWidth=2.5;mg.beginPath();mg.arc(mx(s.x),mz(s.z),MTR.R*MS,0,7);mg.stroke();});}
   (M.pings||[]).forEach(q=>{const k=M.now-q.t;if(k>4.5)return;const r=6+4*Math.abs(Math.sin(k*5));mg.strokeStyle=q.en?'#ff3a4a':'#ffd36a';mg.lineWidth=2.5;mg.beginPath();mg.moveTo(mx(q.x),mz(q.z)-r);mg.lineTo(mx(q.x)+r,mz(q.z));mg.lineTo(mx(q.x),mz(q.z)+r);mg.lineTo(mx(q.x)-r,mz(q.z));mg.closePath();mg.stroke();});
   const me=M.me;mg.save();mg.translate(mx(me.x),mz(me.z));mg.rotate(-me.yaw);
   mg.fillStyle='rgba(98,211,219,.18)';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,60,-Math.PI/2-.6,-Math.PI/2+.6);mg.fill();
@@ -1145,7 +1148,7 @@ function updateHUD(dt){
   setT('tAim',w.melee?'찌르기':w.scope?'스코프':'조준');
   $('tAim').classList.toggle('dim',!w.melee&&!w.scope&&!w.ads);$('tAim').classList.toggle('on',me.scoped);
   const sniper=me.scoped&&w.scope&&me.alive;const xhOn=xhTick(me,w,sniper);
-  $('scope').style.opacity=sniper?1:0;$('xh').style.opacity=!xhOn||!me.alive?0:1;
+  $('scope').style.opacity=sniper?1:0;$('xh').style.opacity=!xhOn||!me.alive||me.mtr?0:1;
   if(hitmT>0){hitmT-=dt;if(hitmT<=0)$('hitm').style.opacity=0;}
   const prog=me.planting>0?me.planting/PLANT_TIME:me.defusing>0?me.defusing/DEFUSE_TIME:me.reloadT>0&&w.reload?1-me.reloadT/w.reload:-1;
   $('prog').hidden=prog<0;if(prog>=0){setT('progL',me.planting>0?'코어 설치 중':me.defusing>0?'코어 해제 중':'재장전');$('progF').style.width=(prog*100)+'%';}
@@ -1161,7 +1164,8 @@ function updateHUD(dt){
   else if(C&&C.s==='drop'&&me.team===M.atk&&me.alive&&Math.hypot(me.x-C.x,me.z-C.z)<6)hint='떨어진 코어를 주우세요';
   const nd=me.alive&&!me.drone?nearDrop(me):null;
   if(nd&&!hint){const nw=W(nd.wid);hint=(touchUI?'줍기 버튼으로 ':'G로 ')+(nw.kr||nw.name)+' 줍기'+((nw.slot==='p'?me.prim:me.sec)?' (지금 무기와 바꿔요)':'');}
-  $('tPick').hidden=!(nd&&touchUI&&!canPlant&&!canDef);
+  const mr=typeof mtrCan==='function'&&M.mtr&&mtrCan(me);if(!hint&&M.mtr&&typeof mtrHint==='function')hint=mtrHint(me);if(me.mtr)hint='';
+  $('tPick').hidden=!((nd||mr)&&!me.mtr&&touchUI&&!canPlant&&!canDef);if(touchUI)setT('tPick',nd?'줍기':'타기');
   $('tDrAuto').hidden=!(me.alive&&me.drone&&!me.drone.auto);
   if(touchUI){const rl=me.drone?'자동':'장전';const tr=$('tReload');if(tr&&tr.textContent!==rl)tr.textContent=rl;}
   setT('hint',hint);

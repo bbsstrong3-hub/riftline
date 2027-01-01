@@ -414,14 +414,14 @@ function assist(e,d,R){
   return hit?{wallT:R.wallT,hit,o:R.o}:R;
 }
 function gimEv(c,a){ABIL.gim(c,a,false);if(M.net)netEmit('ab',{c:c.id,k:'gim',a});}
-function gimReset(){for(const b of BOXES){if(b.brk!=null){b.hp=b.hp0;b.y0=0;b.y1=b.h;b._cr=0;}if(b.door!=null){b.closed=false;b.dk=0;b.y1=-.01;b.lastT=-9;}}GIM_PEND.clear();}
+function gimReset(){for(const b of BOXES){if(b.brk!=null){b.hp=b.hp0;b.y0=0;b.y1=b.h;b._cr=0;}if(b.door!=null){b.closed=false;b.dk=0;b.y1=-.01;b.lastT=-9;}}GIM_PEND.clear();if(typeof mtrReset==='function')mtrReset();}
 const GIM_PEND=new Map();let gimFlushT=0;
 // a bullet from someone this client owns: hurt a breakable wall it hit, press a button it hit
 function gimShot(e,o,d,tEnd,w){const G=MAPDEF.gim;
   for(const b of BOXES){if(b.brk==null||b.y1<=0)continue;const t=rayAABB(o.x,o.y,o.z,d.x,d.y,d.z,b,tEnd+.06);if(t>=0){GIM_PEND.set(b.brk,(GIM_PEND.get(b.brk)||0)+(w.body||30));}}
   (G.btn||[]).forEach((q,i)=>{const bb={x0:q[0]-.5,x1:q[0]+.5,y0:q[2]-.5,y1:q[2]+.5,z0:q[1]-.5,z1:q[1]+.5};const t=rayAABB(o.x,o.y,o.z,d.x,d.y,d.z,bb,tEnd+.8);
     if(t>=0){const door=BOXES.find(x=>x.door===q[3]);if(door&&M.now-(door.lastT||-9)>=1.2)gimEv(e,{k:'btn',i:q[3]});}});}
-function gimUpdate(dt){const G=MAPDEF&&MAPDEF.gim;if(!G||!M)return;
+function gimUpdate(dt){const G=MAPDEF&&MAPDEF.gim;if(!G||!M)return;if(typeof mtrTick==='function')mtrTick(dt);
   gimFlushT-=dt;if(gimFlushT<=0&&GIM_PEND.size){gimFlushT=.15;const me=M.me;for(const [i,dmg] of GIM_PEND)gimEv(me,{k:'hit',i,d:Math.round(dmg)});GIM_PEND.clear();}
   for(const b of BOXES){if(b.door==null)continue;
     if(b.closed){if(b.dk<1){b.dv=(b.dv||0)+26*dt;b.dk=Math.min(1,b.dk+b.dv*dt);}
@@ -551,6 +551,7 @@ function aimArgs(e,maxD){
 const ABIL_RANGE={gravwell:18,darkbomb:18,blackhole:32,nitro:16,orbital:60,laser:90,sense:70,drone:20,flash:12,smoke:22,slow:14,molly:15,fireball:24,teleport:16,concuss:15,dart:32,shock:15,zap:14};
 function castAbility(e,slot,args){
   if(e.drone){if(slot==='X')endDroneCtl(e);return false;}
+  if(e.mtr)return false;
   if(!e.alive||M.phase==='buy'||M.phase==='post'||M.phase==='end'||e.planting>0||(e===M.me&&G_shop()))return false;
   if(M.now<(e.boundT||-99)){if(e===M.me)toast('거미줄에 묶여 있어요!');return false;}
   if(slot==='Q'&&e.tw==='slinger'){if((e.shQ||0)<=0){if(e===M.me)toast('그림자 습격 충전 중');return false;}e.shQ--;const a2=aimArgs(e,40);ABIL.shadowstep(e,a2,false);if(M.net&&owned(e))netEmit('ab',{c:e.id,k:'shadowstep',a:a2});return true;}
@@ -801,7 +802,7 @@ const ABIL={
   kunaix(c){if(typeof loadAsset==='function')Promise.resolve(loadAsset('gun_jp_kunai')).then(()=>{if(c===M.me&&c.tw==='kunaix')refreshMyVM();}).catch(()=>{});
     giveTemp(c,'kunaix',1e9);c.ammo.kunaix={mag:5,res:0};/* melee-type weapons get no ammo by default */ring(c.x,.1,c.z,0xcfe6ff,2.2,.5);burst({x:c.x,y:c.y+1.3,z:c.z},0x2a2a3a,1.4,.35);const s=c===M.me?{vol:1,pan:0}:spatial(listener(),c.x,c.z,50);whoosh(300,2600,.35*s.vol+.02,s.pan);tone(1600,.3,.06*s.vol,'triangle',3200,s.pan);if(c===M.me)toast('흑룡 쿠나이 · 5개 · 클릭해서 던지기 · 처치하면 다시 5개');},
   // map gimmicks (teleporters, breakable walls, buttons → doors); every client applies the same events
-  gim(c,a,replay){const G=MAPDEF&&MAPDEF.gim;if(!G)return;
+  gim(c,a,replay){const G=MAPDEF&&MAPDEF.gim;if(!G)return;if(a.k==='mon'||a.k==='mof'||a.k==='mf'||a.k==='mup'){if(typeof mtrEv==='function')mtrEv(c,a,replay);return;}
     if(a.k==='tp'){const t=G.tp[a.i];if(!t)return;gimFx('tp',t[0],0,t[1]);gimFx('tp',t[2],0,t[3]);
       if(!replay){c.x=t[2];c.z=t[3];c.vx=c.vz=0;c.yaw=t[4];c._tpCd=M.now+1.6;if(c===M.me){toast('순간이동');}}}
     else if(a.k==='hit'){const b=BOXES.find(x=>x.brk===a.i);if(!b||b.y1<=0)return;b.hp-=a.d;if(typeof gimCrack==='function')gimCrack(b);if(b.hp<=0){b.y1=-1;b.y0=-1.1;gimFx('brk',b.cx,0,b.cz,b);}}
@@ -1075,7 +1076,7 @@ function zcfg(wid){const w=W(wid);const s=S();s.zcfg=s.zcfg||{};const c=s.zcfg[w
     if(wid!=='longbow'&&lb&&lb.sens!=null&&w.type==='sniper'){const myMag=c.mag||1,lbMag=lb.mag||+(s.fov/(lbw.zfov||26));c.sens=+Math.max(.05,lb.sens*Math.min(1,lbMag/myMag)).toFixed(2);}
     else c.sens=+(s.scopeSens*(w.type==='sniper'&&wid!=='longbow'?.8:1)).toFixed(2);}if(!c.mode)c.mode=s.scopeMode;return c;}
 function aimMul(){const e=M.me;const w=W(curWidOf(e));return e.scoped?(w.scope?zcfg(w.id).sens:S().adsSens):1;}
-function look(dx,dy,base){if(!M||!M.me.alive||M.paused||shopOpen)return;const s=base*S().sens*aimMul();M.me.yaw-=dx*s;M.me.pitch=clamp(M.me.pitch-dy*s*(S().invY?-1:1),-1.45,1.45);}
+function look(dx,dy,base){if(!M||!M.me.alive||M.paused||shopOpen)return;if(M.me.mtr){mtrLook(dx,dy);return;}const s=base*S().sens*aimMul();M.me.yaw-=dx*s;M.me.pitch=clamp(M.me.pitch-dy*s*(S().invY?-1:1),-1.45,1.45);}
 let lastAimToggle=0;
 function aimPress(down){
   if(!M)return;const e=M.me;if(!e.alive||shopOpen||M.paused)return;
@@ -1108,6 +1109,7 @@ function updateMe(dt){
   weaponTimers(e,dt);
   if(!e.alive){e.deathT+=dt;if(e.drone)endDroneCtl(e);return;}
   if(e.drone){droneControl(e,dt);return;}
+  if(e.mtr){mtrCtl(e,dt);return;}
   const hold=!!((keys.KeyG&&!e._gBlock)||keys.Digit4||inp.touchPlant);
   if(!M.mode.tdm&&(!M.mode.range||M.mode.tut))objectiveTick(e,dt,hold&&!shopOpen);
   const frozen=e.planting>0||e.defusing>0||shopOpen;
@@ -1169,6 +1171,7 @@ function updateCamera(dt){
   if(e.alive||M.mode.tdm||M.mode.range){
     if(!e.alive){camera.position.set(e.x,e.y+.4,e.z);camera.rotation.set(-.4,e.yaw,0);vm.visible=false;return;}
     if(e.drone){const q=dronePos(e.drone);camera.position.set(q.x,q.y,q.z);camera.rotation.set(e.pitch,e.yaw,0);vm.visible=false;M.thirdPerson=true;return;}
+    if(e.mtr){mtrCam(e);vm.visible=false;M.thirdPerson=false;return;}
     const shake=M.now<e.stunT&&S().shake!==false?Math.sin(M.now*25)*.012:0;
     camera.position.set(e.x,e.camY+e.eye,e.z);camera.rotation.set(e.pitch+shake,e.yaw,shake*.5);vm.visible=true;M.thirdPerson=false;return;
   }
@@ -1194,7 +1197,7 @@ function updateMatch(dt){
   updateMe(dt);
   for(const e of M.ents){
     if(e===M.me)continue;
-    if(e.kind==='bot'){weaponTimers(e,dt);if(e.alive)aiUpdate(e,dt);else e.deathT+=dt;}
+    if(e.kind==='bot'){weaponTimers(e,dt);if(e.alive){if(!e.mtr)aiUpdate(e,dt);}else e.deathT+=dt;}
     else if(e.kind==='dummy')updateDummy(e,dt);
     else{weaponTimers(e,dt);netLerp(e,dt);if(!e.alive)e.deathT+=dt;}
   }

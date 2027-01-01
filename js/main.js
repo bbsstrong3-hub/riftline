@@ -16,9 +16,10 @@ addEventListener('keydown',e=>{
   if(e.code==='Digit4'){xhNext();return;}
   const me=M.me;
   if(!me.alive){if(e.code==='Space')pickSpec(1);return;}
+  if(me.mtr){if(e.code==='KeyG'||e.code==='Space'){mtrKey(me);me._gBlock=true;}else if(e.code==='KeyO')doPing(me);return;}
   if(e.code==='Digit1')swapTo(me,'p');else if(e.code==='Digit2')swapTo(me,'s');else if(e.code==='Digit3')swapTo(me,'k');
   else if(e.code==='KeyR'){if(me.drone)droneToAuto(me);else startReload(me);}
-  else if(e.code==='KeyG'){if(tryPickup(me))me._gBlock=true;}
+  else if(e.code==='KeyG'){if(tryPickup(me)||typeof mtrKey==='function'&&mtrKey(me))me._gBlock=true;}
   else if(e.code==='KeyO')doPing(me);
   else if(e.code==='KeyC'&&AG(me.agent).abil.C)castAbility(me,'C');else if(e.code==='KeyQ')castAbility(me,'Q');else if(e.code==='KeyE')castAbility(me,'E');else if(e.code==='KeyX')castAbility(me,'X');
   else if(e.code==='KeyZ')aimPress(true);
@@ -28,7 +29,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyG'&&M&&M.me)M.me._gBlock=false;if(e.code==='Tab')showBoard(false);if(e.code==='KeyZ'&&M)aimPress(false);});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;inp.mouse=false;inp.touchFire=false;showBoard(false);});
-addEventListener('wheel',e=>{if(inMatchView()&&!shopOpen&&!M.paused&&e.target===canvas&&M.me.alive)swapTo(M.me,'toggle');},{passive:true});
+addEventListener('wheel',e=>{if(inMatchView()&&!shopOpen&&!M.paused&&e.target===canvas&&M.me.alive&&!M.me.mtr)swapTo(M.me,'toggle');},{passive:true});
 document.addEventListener('pointerlockchange',()=>{inp.locked=document.pointerLockElement===canvas;if(inp.locked){inp.noLock=false;inp.lockFails=0;}
   if(!inp.locked){inp.mouse=false;inp.lockRetryAt=performance.now()+1100; // browsers refuse a new lock for about a second after ESC
     if(M&&M.me&&S().aimMode==='hold'&&!W(curWidOf(M.me)).scope)M.me.scoped=false;if(M&&M.me&&S().scopeMode==='hold')M.me.scoped=false;}});
@@ -92,7 +93,7 @@ holdBtn('tReload',()=>{if(M.me.drone)droneToAuto(M.me);else startReload(M.me);})
 holdBtn('tAim',()=>aimPress(true),()=>aimPress(false),true);
 holdBtn('tQ',()=>castAbility(M.me,'Q'));holdBtn('tE',()=>castAbility(M.me,'E'));holdBtn('tX',()=>castAbility(M.me,'X'));
 holdBtn('tInsp',()=>doInspect(M.me));
-holdBtn('tPick',()=>{tryPickup(M.me);});holdBtn('tDrAuto',()=>{if(M.me.drone)droneToAuto(M.me);});
+holdBtn('tPick',()=>{if(M.me.mtr||!tryPickup(M.me))if(typeof mtrKey==='function')mtrKey(M.me);});holdBtn('tDrAuto',()=>{if(M.me.drone)droneToAuto(M.me);});
 holdBtn('tPlant',()=>{inp.touchPlant=true;},()=>{inp.touchPlant=false;});
 holdBtn('tShop',()=>openShop());
 holdBtn('tPing',()=>doPing(M.me));
@@ -199,7 +200,7 @@ function updateVMPose(dt){
   if(e.swapT>0){if(scoutA){const u=e.swapT/.35;y-=u*u*.55;rz+=u*u*2.6;rx-=u*.35;x+=u*.06;if(!e._scDraw||e._scDraw<M.now-.5){e._scDraw=M.now;if(vmRGun)setTimeout(()=>{try{scoutScan(vmRGun,M.now);}catch(err){}},250);}}else y-=e.swapT*.8;}
   if(e.planting>0||e.defusing>0)y-=.5;
   vm.position.set(x,y,z);vm.rotation.set(rx,ry,rz);
-  if(e.alive)vm.visible=!(e.scoped&&w.scope)&&!e.drone&&!(M.now<(e.dimT||-99));
+  if(e.alive)vm.visible=!(e.scoped&&w.scope)&&!e.drone&&!e.mtr&&!(M.now<(e.dimT||-99));
   if(vmReal&&vmRGun){
     const cen=S().vmPos==='center'?1:0;
     if(w.melee){knifeVM(e,dt);}
