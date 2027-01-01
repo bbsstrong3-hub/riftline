@@ -63,8 +63,8 @@ function matOf(n,low,tint){const k=n+low+(tint||'');if(propMat[k])return propMat
   lit(m,{glow:PROP[n].glow,own:PROP[n].own,top:'40.'});m._shared=true;return propMat[k]=m;}
 BUNKER.load=function(low){
   const fill=(o,pre)=>Object.keys(o).map(k=>fillPic((k.startsWith('t_')?(pre==='t'?k:'n_'+k.slice(2)):({t:'p_',n:'pn_',a:'pa_'})[pre]+k),o[k]));
-  if(!BUNKER.ready)BUNKER.ready=(window.RLB&&RLB.a?Promise.resolve():loadScriptP(ASSET_BASE+'mb_bunker.js')).then(()=>new Promise(ok=>{const i=new Image();i.onload=()=>{const t=U.lm.value;t.image=i;t.needsUpdate=true;ok();};i.onerror=()=>ok();i.src=RLB.a.lm;})).catch(e=>{console.warn('bunker',e);BUNKER.ready=null;throw e;});
-  if(!low&&!BUNKER.readyN)BUNKER.readyN=(window.RLB&&RLB.n?Promise.resolve():loadScriptP(ASSET_BASE+'mb_bunker_n.js')).catch(e=>{console.warn('bunker n',e);BUNKER.readyN=null;});
+  if(!BUNKER.ready)BUNKER.ready=(window.RLB&&RLB.a?Promise.resolve():loadScriptP(ASSET_BASE+'mb_bunker.js?v=2')).then(()=>new Promise(ok=>{const i=new Image();i.onload=()=>{const t=U.lm.value;t.image=i;t.needsUpdate=true;ok();};i.onerror=()=>ok();i.src=RLB.a.lm;})).catch(e=>{console.warn('bunker',e);BUNKER.ready=null;throw e;});
+  if(!low&&!BUNKER.readyN)BUNKER.readyN=(window.RLB&&RLB.n?Promise.resolve():loadScriptP(ASSET_BASE+'mb_bunker_n.js?v=2')).catch(e=>{console.warn('bunker n',e);BUNKER.readyN=null;});
   return BUNKER.ready.then(()=>{BUNKER.fillA=()=>Promise.all(fill(RLB.a.t,'t'));BUNKER.fillN=()=>BUNKER.readyN?BUNKER.readyN.then(()=>RLB.n?Promise.all(fill(RLB.n.n,'n').concat(fill(RLB.n.a,'a'))):0):Promise.resolve();});};
 /* ---------- the build ---------- */
 BUNKER.build=function(T,MD,R){
