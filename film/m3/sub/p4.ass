@@ -1,0 +1,64 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 816
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: S,Noto Sans CJK KR,50,&H00FFFFFF,&H00FFFFFF,&H50000000,&H80000000,-1,0,0,0,100,100,0,0,1,3.4,1.2,2,40,40,50,1
+Style: P,Black Han Sans,46,&H00FFFFFF,&H00FFFFFF,&H70000000,&H80000000,0,0,0,0,100,100,2,0,1,3,1,1,122,40,160,1
+Style: C,Black Han Sans,104,&H00FFFFFF,&H00FFFFFF,&H90000000,&H80000000,0,0,0,0,100,100,10,0,1,2,0,5,40,40,40,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:33.95,0:00:37.99,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HD8D8D8&}뉴스  {\fs50\c&HFFFFFF&}속보입니다. 거대한 비행 요새가, 도시로 다가오고 있습니다.
+Dialogue: 0,0:00:40.15,0:00:42.69,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HD8D8D8&}뉴스  {\fs50\c&HFFFFFF&}시민 여러분, 지금 바로 대피하십시오.
+Dialogue: 0,0:00:52.76,0:00:54.92,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}시민들부터 대피시켜! 서둘러!
+Dialogue: 0,0:00:55.59,0:00:57.12,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}이쪽이에요! 뛰어요!
+Dialogue: 0,0:01:08.57,0:01:10.70,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}잡았어요! 이제 괜찮아요!
+Dialogue: 0,0:01:17.34,0:01:20.03,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}온다. 엄청… 많이.
+Dialogue: 0,0:01:45.28,0:01:46.46,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}전원, 위치로!
+Dialogue: 0,0:01:47.62,0:01:49.00,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알, 준비됐어?
+Dialogue: 0,0:01:49.98,0:01:50.87,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}언제나.
+Dialogue: 0,0:01:57.63,0:02:00.04,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}한 발짝도, 못 지나간다! 쏴라!
+Dialogue: 0,0:02:18.38,0:02:21.32,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}하나! 둘! 셋! 아, 세는 거 포기!
+Dialogue: 0,0:02:26.18,0:02:27.07,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}좋았어!
+Dialogue: 0,0:02:47.61,0:02:48.50,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}탄약!
+Dialogue: 0,0:02:48.71,0:02:49.60,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}받아!
+Dialogue: 0,0:03:05.34,0:03:06.42,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}뒤에! 뒤에!
+Dialogue: 0,0:03:13.00,0:03:14.05,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}끝이 없어!
+Dialogue: 0,0:03:19.29,0:03:20.96,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알! 오른쪽 맡아!
+Dialogue: 0,0:03:21.58,0:03:22.70,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}이미, 갔다.
+Dialogue: 0,0:03:30.67,0:03:32.32,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}움직이지 마! 치료한다!
+Dialogue: 0,0:03:39.53,0:03:41.31,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}어이쿠, 미안!
+Dialogue: 0,0:03:42.09,0:03:42.98,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB4F07E&}메딕  {\fs50\c&HFFFFFF&}조심해!
+Dialogue: 0,0:03:47.37,0:03:48.26,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}지금이야!
+Dialogue: 0,0:04:20.89,0:04:21.78,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}엎드려!
+Dialogue: 0,0:04:24.82,0:04:25.71,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}위쪽이다!
+Dialogue: 0,0:04:47.54,0:04:49.19,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}이거… 아직 되네!
+Dialogue: 0,0:04:50.25,0:04:54.03,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}우리가 막는 일 분이, 누군가한테는 평생이다! 버텨라!
+Dialogue: 0,0:05:21.73,0:05:22.79,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}으아아아!
+Dialogue: 0,0:05:32.57,0:05:33.78,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}그거 어디서 났어?
+Dialogue: 0,0:05:34.62,0:05:35.83,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}길에서 주웠다.
+Dialogue: 0,0:05:36.83,0:05:37.81,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HFFC88F&}바스티온  {\fs50\c&HFFFFFF&}밀고 나가!
+Dialogue: 0,0:05:42.13,0:05:43.35,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}노바. 숙여.
+Dialogue: 0,0:05:46.88,0:05:48.68,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}케이알. 끝을 보자.
+Dialogue: 0,0:05:52.24,0:05:54.57,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}매캅. 넌, 내 동생이다.
+Dialogue: 0,0:05:55.37,0:05:56.31,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}거짓말.
+Dialogue: 0,0:05:57.17,0:06:00.05,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}혼자가 아니다. 너도, 그 말을 알지.
+Dialogue: 0,0:06:03.08,0:06:04.02,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}닥쳐라!
+Dialogue: 0,0:06:17.76,0:06:20.59,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H8CE3AE&}스펙터  {\fs50\c&HFFFFFF&}저 둘이 싸우면, 도시가 먼저 무너지겠는데!
+Dialogue: 0,0:06:58.14,0:07:00.37,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}건물이 무너진다! 다들 나와!
+Dialogue: 0,0:07:11.10,0:07:12.57,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}빨리… 나가!
+Dialogue: 0,0:07:25.00,0:07:26.64,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}왜, 피하지 않지?
+Dialogue: 0,0:07:27.48,0:07:29.31,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}피하면… 사람들이 다친다.
+Dialogue: 0,0:07:30.46,0:07:31.35,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}나는…
+Dialogue: 0,0:07:33.75,0:07:34.64,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}지금이야!
+Dialogue: 0,0:07:51.78,0:07:53.25,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}손을 잡아라, 매캅.
+Dialogue: 0,0:07:54.91,0:07:56.78,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}난… 무섭지 않다.
+Dialogue: 0,0:07:58.24,0:07:59.13,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5FC8FF&}KR2.0 오메가  {\fs50\c&HFFFFFF&}거짓말.
+Dialogue: 0,0:08:07.75,0:08:09.73,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}매캅! 뭐 하나! 쏴라!
+Dialogue: 0,0:08:11.08,0:08:12.01,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}싫다.
+Dialogue: 0,0:08:13.47,0:08:16.35,S,,0,0,0,,{\fad(90,130)}{\fs40\c&HB0B8C8&}사령관  {\fs50\c&HFFFFFF&}싫다? 하. 수동 조종으로 돌려.
+Dialogue: 0,0:08:17.16,0:08:18.79,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H5A5AFF&}매캅 1.0  {\fs50\c&HFFFFFF&}안… 돼! 피해!
+Dialogue: 0,0:08:25.46,0:08:26.35,S,,0,0,0,,{\fad(90,130)}{\fs40\c&H7AE2FF&}노바  {\fs50\c&HFFFFFF&}케이알!

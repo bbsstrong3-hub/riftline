@@ -80,9 +80,9 @@ Object.assign(F.moods,{'C:sky':mS('sky',{fk:3}),'C:night':mS('night',{fk:6,fc:[.
 const buildFall=()=>{const k=C['cn1-1'];if(!k)return;const [x0,x1,z0,z1]=k;C.fbox=k;};
 /* ---------- people ---------- */
 F.stage3=async()=>{if(F.SET!=='C')return;
-  F.dship=await F.machine('dropship');A.en=['sable','raven','warden','sentry','raven','sable'].map(a=>F.Actor(a,{gun:'lance'}));A.cmd=F.Actor('titan',{});
+  F.dship=await F.machine('dropship');F.mortarG=await F.machine('mortar');A.en=['sable','raven','warden','sentry','raven','sable'].map(a=>F.Actor(a,{gun:'lance'}));A.cmd=F.Actor('titan',{});
   F.army=[];for(let i=0;i<9;i++){const a=F.Actor('mecop',{scale:1.42});F.hp.damage(a,5.2,2.3);F.army.push(a);}
   F.civ=['bolt','skye','orbit','forge','lumen','ember'].map(a=>F.Actor(a,{}));const all0=F.all;F.all=()=>all0().concat(F.army,F.civ);
   F.clouds=await buildClouds();await buildFort();F.earth=buildEarth();F.stars=buildStars();F.mindF=buildMind();buildFall();};
-F.resetMore=()=>{for(const k of['clouds','earth','stars','mindF','fort'])if(F[k])F[k].visible=false;};
+F.resetMore=()=>{if(F.mortarG)F.mortarG.visible=false;for(const k of['clouds','earth','stars','mindF','fort'])if(F[k])F[k].visible=false;};
 })();
