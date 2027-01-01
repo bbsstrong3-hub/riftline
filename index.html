@@ -2,7 +2,7 @@
 <script>
 /* Always the newest version. GitHub lets a browser keep this page for ten minutes, so an update could stay invisible.
    This asks for the current version number past every cache; if this copy is older, it loads the new one. An open tab checks again when you come back to it, but never during a match or in a party. */
-(function(){var V='803bf41f5f',N='',wait=0;if(V.charAt(0)==='@')return;
+(function(){var V='db2eeb1f7d',N='',wait=0;if(V.charAt(0)==='@')return;
   function busy(){try{var a=document.activeElement;return typeof M!=='undefined'&&!!M||typeof NET!=='undefined'&&!!NET.party||!!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.value);}catch(e){return false;}}
   function go(){wait=0;if(busy()){wait=setTimeout(go,4000);return;}location.replace(location.pathname+'?v='+N+location.hash);}
   function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=t.trim();if(!/^[0-9a-f]{10}$/.test(t))return;
@@ -954,7 +954,7 @@ body.touch #killBan{bottom:auto;top:calc(96px + env(safe-area-inset-top,0px));tr
 <script src="js/temple.js?v=f1398502" charset="utf-8"></script>
 <script src="js/bunker.js?v=14f7b1d0" charset="utf-8"></script>
 <script src="js/vfx.js?v=60136b91" charset="utf-8"></script>
-<script src="js/assets.js?v=ca80a78b" charset="utf-8"></script>
+<script src="js/assets.js?v=0869804e" charset="utf-8"></script>
 <script src="js/bali.js?v=dfc139de" charset="utf-8"></script>
 <script src="js/game.js?v=d0f8d250" charset="utf-8"></script>
 <script src="js/ai.js?v=32f357d7" charset="utf-8"></script>
