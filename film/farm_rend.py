@@ -10,9 +10,9 @@ async def work(me,SET,parts,cfg,log):
         for s,i0,i1 in parts:
             out='out/%s_%05d.mp4'%(s,i0);tmp=out[:-4]+'.tmp.mp4'
             p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1','-c:v','libx264','-profile:v','main','-level:v','4.0','-preset','faster','-crf',str(cfg.get('crf',17)),'-bf','0','-g','48','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','24000',tmp],stdin=subprocess.PIPE)
-            await f.ev("([t])=>{F.shot(t,24,.5);return 1}",[i0/FPS])
+            T0=V[s][0];await f.ev("([t])=>{F.shot(t,24,.5);return 1}",[T0+i0/FPS+1e-4])
             for i in range(i0,i1):
-                q=await f.pg.evaluate("([t,q])=>{const r=F.shot(t,24,q);if(renderer.getContext().isContextLost())throw new Error('lost');return r}",[i/FPS+1e-4,.94]);p.stdin.write(base64.b64decode(q.split(',')[1]));N+=1
+                q=await f.pg.evaluate("([t,q])=>{const r=F.shot(t,24,q);if(renderer.getContext().isContextLost())throw new Error('lost');return r}",[T0+i/FPS+1e-4,.94]);p.stdin.write(base64.b64decode(q.split(',')[1]));N+=1
             p.stdin.close()
             if p.wait()==0:os.rename(tmp,out)
         log.append([me,SET,round(t1-t0,1),N,round(time.time()-t1,1)])

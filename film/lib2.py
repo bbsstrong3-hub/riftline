@@ -1,4 +1,4 @@
-import asyncio,base64,time,os,sys,json
+import asyncio,base64,time,os,sys,json,glob
 from playwright.async_api import async_playwright
 ARGS=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-timer-throttling','--disable-renderer-backgrounding','--js-flags=--max-old-space-size=4096']
 _g=os.environ.get('FGL','')
@@ -16,7 +16,11 @@ class Film:
         await s.pg.route('**/version.txt*',lambda r:r.abort());await s.pg.add_init_script(INIT);await s.pg.goto('http://127.0.0.1:8790/rl/index.html',wait_until='load');await s.pg.wait_for_function("()=>typeof makeChar==='function'&&typeof voUI==='function'")
         
         await s.pg.evaluate('x=>{window.FSET=x}',getattr(s,'set','B'))
-        for j in ['f_fast','f_core','f_set','f_actor','f_armor','f_fx','f2_set','f2_kit','f2_armor','f2_desert','f2_temple','f2_base','f2_scenes','f2_over','f2_face','film2']:
+        M3=os.environ.get('M3','1')=='1';await s.pg.evaluate('x=>{window.__M3=x}',M3)
+        for j in ['f_fast','f_core','f_set','f_actor','f_armor','f_fx','f2_set','f2_kit','f2_armor','f2_desert','f2_temple','f2_base','f2_scenes','f2_over','f2_face','f3_void','f3_face','f3_dir','f3_stage','f3_city','f3_sky','film2']:
+            if j=='film2' and M3:
+                await s.pg.evaluate("async()=>{F.M3=1;try{F.LN=await (await fetch('/m3/voice.json?'+Date.now())).json();}catch(e){F.LN={};}}")
+                for q in sorted(glob.glob('/home/claude/film/m3/p*.js')):await s.pg.add_script_tag(url='/m3/%s?%s'%(os.path.basename(q),time.time()))
             if os.path.exists('/home/claude/film/%s.js'%j):await s.pg.add_script_tag(url='/%s.js?%s'%(j,time.time()))
         if getattr(s,'pre',None):await s.pg.evaluate('()=>{'+s.pre+'}')
         await s.pg.evaluate('([k,m])=>{F.RS=k;F.FAST=1;F.SHM=m}',[getattr(s,'rs',1),getattr(s,'shm',1024)])

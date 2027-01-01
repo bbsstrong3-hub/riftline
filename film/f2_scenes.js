@@ -7,7 +7,7 @@ F.stage=async()=>{const base=F.SET==='B';
   A.nova=F.Actor('nova',{gun:'wraith',skin:'hunter'});A.spec=F.Actor('specter',{gun:'wraith'});A.bast=F.Actor('bastion',{gun:'viper'});A.med=F.Actor('medic',{gun:'wasp'});A.kr=F.Actor('kr2',{scale:1.25});A.mec=F.Actor('mecop',{scale:1.32});
   if(base)A.en=['sable','raven','warden','sentry','raven','sable'].map(a=>F.Actor(a,{gun:'lance'}));F.drone=F.mkDrone();F.mis=[];
   const R=A.kr.c.robot;A.kr.joint=(hex,k)=>{R.joint.emissive.set(hex).convertSRGBToLinear();R.joint.emissiveIntensity=k;};
-  if(base){for(const k in A)(Array.isArray(A[k])?A[k]:[A[k]]).forEach(a=>F.litAll(a.g));F.litAll(F.drone);if(F.stageB)await F.stageB();}else if(F.stageT)await F.stageT();if(F.faces)F.faces();F.hp.damage(A.mec,5.2,2.3);F.hp.damage(A.kr,4.6,8.1);F.rebuild();
+  if(base){for(const k in A)(Array.isArray(A[k])?A[k]:[A[k]]).forEach(a=>F.litAll(a.g));F.litAll(F.drone);if(F.stageB)await F.stageB();}else if(F.stageT&&F.SET!=='C')await F.stageT();if(F.faces)F.faces();F.hp.damage(A.mec,5.2,2.3);F.hp.damage(A.kr,4.6,8.1);F.rebuild();
 };
 F.all=()=>{const o=[];for(const k in A)(Array.isArray(A[k])?o.push(...A[k]):o.push(A[k]));return o;};
 F.rebuild=()=>{const s=(F.SET==='B'?F.scB:F.scT)||{};const SH=F.SH=[];let x=0;for(const id in s){SH.push({id,d:s[id][0],f:s[id][1],t:x});x+=s[id][0];}F.T=x;if(!SH.length)SH.push({id:'-',d:1,f:(t,L)=>{cam(L,[0,2,-8],[0,1,-16],40);},t:0});return SH.map(q=>[q.id,+q.t.toFixed(2),q.d]);};
