@@ -3,7 +3,7 @@
 (function(){const H=F.hp,{lerp,ss,sat,S,N,E,A,act}=H,X=F.X,T3=THREE,D=Math.PI/180,add=F.vadd;
 /* 소품: 한 번 만들고, 안 쓰는 그림에서는 숨김 */
 F.props={};F.prop=(k,mk)=>{let g=F.props[k];if(!g){g=F.props[k]=mk();F.S.add(g);if(F.SET==='B')F.litAll&&F.litAll(g);}g.visible=true;return g;};
-const rs=F.resetSet;F.resetSet=()=>{rs&&rs();for(const k in F.props)F.props[k].visible=false;};
+const rs=F.resetSet;F.resetSet=()=>{rs&&rs();for(const k in F.props)F.props[k].visible=false;if(F.holoM)F.holoM.visible=false;};
 const col=h=>new T3.Color(h).convertSRGBToLinear();
 const beamG=()=>{const G=new T3.Group(),m=new T3.MeshStandardMaterial({color:col(0x4a4038),roughness:.75,metalness:.55});const bx=(w,h,d,y)=>{const x=new T3.Mesh(new T3.BoxGeometry(w,h,d),m);x.position.y=y;x.castShadow=x.receiveShadow=true;x.frustumCulled=false;G.add(x);};bx(.42,.07,1,.19);bx(.42,.07,1,-.19);bx(.08,.36,1,0);return G;};
 // 쇠기둥: 가운데 자리 p, 도는 각 [x,y,z], 길이
@@ -21,6 +21,10 @@ F.duels=($,o)=>{const ka=o.a||'kr',kb=o.b||'mec';let p=(o.p||[0,0,0]).slice();co
   return p;};
 /* 빛나는 손, 상처에서 떨어지는 불꽃, 눈물 */
 X.tear=(k,t0)=>({f:(t,L,s)=>{const a=F.who(k);if(!a||t<t0||!s.st[k])return;const h=a.pos('Head');for(const sd of[-1,1]){const u=(t-t0)*.05;F.put(5,[h.x+sd*.032,h.y+.055-Math.min(.10,u),h.z],.010,[2.2,2.5,3.0],.9,{f:1});}}});
+/* 앉은 사람 손을 무릎에 */
+X.sitH=(ks,o)=>({f:(t,L,s)=>{o=o||{};ks.split(' ').forEach((k,i)=>{const a=F.who(k);if(!a||!s.st[k])return;const q=k==='kr'?1.12:1;const no=(o.no||{})[k]||'';if(!no.includes('L'))a.hand('L',{p:[-.24*q,.60*q,-.40*q],e:[-1,-.2,.2],f:[.25,-.35,-1],t:[1,.1,0],c:30});if(!no.includes('R'))a.hand('R',{p:[.24*q,.58*q,-.38*q],e:[1,-.2,.2],f:[-.25,-.35,-1],t:[-1,.1,0],c:30});});}});
+/* 흘러가는 구름 뭉치 */
+F.puffs=(n,box,o)=>({f:(t,L,s)=>{o=o||{};const T=s.T+t,v=o.v||[0,0,0],c=o.c||[.92,.95,1.0],c0=o.at||[0,0,0];for(let i=0;i<n;i++){const q=[0,1,2].map(k=>{const b=box[k],x=(S(i,k+31+(o.seed||0))*b*2+T*v[k])%(b*2);return c0[k]+(x<0?x+b*2:x)-b;});const e=Math.min(1,...[0,2].map(k=>(1-Math.abs(q[k]-c0[k])/box[k])*5));F.put(i%2?2:6,q,(o.z||22)*(.6+.9*S(i,41)),c,(o.a||.30)*e*(.55+.45*S(i,42)),{f:Math.floor(S(i,43)*60),r:S(i,44)*6.28+T*.02});}}});
 /* 글자: 부 제목, 장소 */
 F.chap=(n,t)=>X.cap(n+'|'+t,.7,5.2,'chap');F.placeT=(a,b,t0,t1)=>X.cap(a+(b?'|'+b:''),t0==null?.5:t0,t1||3.9,'place');
 })();

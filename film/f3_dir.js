@@ -112,7 +112,7 @@ Object.assign(F.moods,{
   'B:lab':mB({k:1.9,tint:[1.06,1.02,.95],rim:[2.2,2.1,1.9],fil:[.75,.72,.66],sun:2.6,ex:1.12,dens:.010,L:{satu:.82,con:1.0,vg:.22,gain:[1.02,1.0,.95],lift:[.012,.010,.006]}}),
   'B:labn':mB({k:.62,tint:[1.05,.95,.82],rim:[1.9,1.7,1.4],fil:[.42,.38,.34],sun:1.0,ex:1.25,dens:.012,L:{satu:.84,con:1.0,vg:.30}}),
   'B:void':mB({k:.30,tint:[.72,.55,1.35],rim:[1.3,.65,3.0],fil:[.24,.20,.36],sun:.4,e:.5,ex:1.3}),
-  'B:fire':mB({k:.16,tint:[1.5,.7,.35],rim:[3.2,1.35,.45],fil:[.46,.25,.15],sun:.2,e:.35,ex:1.3,dens:.06,L:{volAmb:[.16,.07,.03],satu:.95}})});
+  'B:fire':mB({k:(x)=>.40+.05*Math.sin(x*9)+.04*Math.sin(x*23),tint:[1.55,.74,.36],rim:[4.6,1.9,.62],fil:[1.0,.52,.30],sun:.3,e:.55,ex:1.5,dens:.05,L:{volAmb:[.22,.095,.035],satu:.96}})});
 const mT=(pre,o)=>(s,t,L)=>{o=o||{};F.baseT(L,pre);if(o.f)o.f(s,t,L);Object.assign(L,o.L||{});fill(L,o.fk==null?(pre==='dusk'?5.5:3.4):o.fk,o.fc);H.wind&&!s.o.nowind&&F.air&&H.wind(s.T+t+40,o.w==null?.25:o.w);if(o.moon)F.putMoon(L,o.moon[0],null,1,{dir:o.moon[1]});};
 Object.assign(F.moods,{'T:std':mT('dusk',{L:{ex:1.04}}),'T:dusk':mT('dusk',{L:{ex:1.04}}),'T:night':mT('night',{moon:[12,[-1.72,.42]]}),'T:night2':mT('night2',{moon:[12,[1.50,.26]]}),'T:desert':mT('desert',{w:0,fk:0})});
 
@@ -124,7 +124,7 @@ F.dr1=(i,p,yaw,pitch,roll,sc)=>{F.dr=F.dr||[];let d=F.dr[i];if(!d){d=F.dr[i]=F.d
 function draw(s,t,L){hideAll();const T=s.T0=(s.C.o.t0||0)+s.t+t;s.T=s.t+(s.C.o.t0||0);s.P={};s.dead={};s.tk={};F.cs=s;const tt=s.o.tw?s.o.tw(t):t,o=s.o;if(o.b)o.b(tt,L,s);
   for(const k in s.st)body(k,s,tt,T);for(const k in s.st)head(k,s,tt,T);
   F.forms(s,tt,T);camera(s,t,L);light(s,t,L);if(o.L)Object.assign(L,typeof o.L==='function'?o.L(t,s):o.L);
-  (o.x||[]).forEach(x=>x.f&&x.f(x.rt?t:tt,L,s));if(o.f)o.f(tt,L,s);}
+  (s.C.o.xa||[]).forEach(x=>x.f&&x.f(tt,L,s));(o.x||[]).forEach(x=>x.f&&x.f(x.rt?t:tt,L,s));if(o.f)o.f(tt,L,s);}
 F.drawShot=draw;
 
 /* ---------- things that happen ---------- */
