@@ -1,0 +1,20 @@
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15983         899       14648          40         757       15084
+Swap:           3071           0        3071
+model name	: AMD EPYC 9V74 80-Core Processor
+avx avx2 avx512f avx512dq avx512ifma avx512cd avx512bw avx512vl avx512_bf16 avx512vbmi avx512_vbmi2 avx512_vnni avx512_bitalg avx512_vpopcntdq Google Chrome 158.0.8127.88 
+Python 3.12.3
+/dev/root       145G   60G   85G  42% /
+apt 22s
+asahi_icd.json
+gfxstream_vk_icd.json
+intel_hasvk_icd.json
+intel_icd.json
+lvp_icd.json
+nouveau_icd.json
+radeon_icd.json
+virtio_icd.json
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+Version: 25.2.8-0ubuntu0.24.04.5
+pip 3s
