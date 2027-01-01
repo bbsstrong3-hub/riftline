@@ -506,7 +506,7 @@ function killEnt(v,kId,wid,head,abil){
   if(!v.alive)return;
   v.alive=false;v.deathT=0;v.scoped=false;v.planting=0;v.defusing=0;if(v.tw){v.tw=null;v.shQ=0;}
   if(v.kind==='dummy'){v.respawnT=M.now+2;}
-  const assists=Object.keys(v.dmgFrom).filter(id=>id!==kId&&v.dmgFrom[id]>=40);
+  const assists=Object.keys(v.dmgFrom).filter(id=>id!==kId&&v.dmgFrom[id]>=40&&(entById(id)||{}).team!==v.team);
   broadcast('kill',{v:v.id,k:kId||'',w:wid||'',h:head?1:0,x:r2(v.x),z:r2(v.z),a:assists,ab:abil||''});
 }
 function onKill(d){
@@ -517,17 +517,20 @@ function onKill(d){
   {// SHADE: a soul orb for the killer and for every SHADE who hurt the victim (assist)
     const got=new Set();const give=s=>{if(s&&s!==v&&s.team!==v.team&&AG(s.agent).soul&&!got.has(s.id)){got.add(s.id);spawnSoul(s,v,d);}};
     give(k);(d.a||[]).forEach(id=>give(entById(id)));Object.keys(v.dmgFrom||{}).forEach(id=>{if(v.dmgFrom[id]>0)give(entById(id));});}
-  if(k&&k!==v){k.st.k++;if(d.h)k.st.hs++;if(owned(k)){k.credits=Math.min(CR_MAX,k.credits+200);k.ult=Math.min(ULT_COST,k.ult+1);if(k.tw==='kunaix'&&k.ammo.kunaix){k.ammo.kunaix.mag=5;if(k===M.me){toast('흑룡 쿠나이 5개 다시 충전');tone(1600,.2,.07,'triangle',3200);}}}}
+  const tk=!!(k&&k!==v&&k.team===v.team); // 팀킬: 킬·돈·궁극기 보상이 없어요
+  if(k&&k!==v&&!tk){k.st.k++;if(d.h)k.st.hs++;if(owned(k)){k.credits=Math.min(CR_MAX,k.credits+200);k.ult=Math.min(ULT_COST,k.ult+1);if(k.tw==='kunaix'&&k.ammo.kunaix){k.ammo.kunaix.mag=5;if(k===M.me){toast('흑룡 쿠나이 5개 다시 충전');tone(1600,.2,.07,'triangle',3200);}}}}
   (d.a||[]).forEach(id=>{const a=entById(id);if(a)a.st.a++;});
   if(owned(v))v.ult=Math.min(ULT_COST,v.ult+1);
   if(v.kind!=='dummy'||!M.mode.range){
     const wname=d.ab||(d.w==='rail'?'레일건':d.w?W(d.w).name:'');
     const col=e=>e?(e.team===M.me.team?'y':'f'):'w';
-    feed('<span class="'+col(k)+'">'+esc(k?k.name:'')+'</span> <span class="w">'+esc(wname)+'</span> '+(d.h?'<span class="h">HEAD</span> ':'')+'<span class="'+col(v)+'">'+esc(v.name)+'</span>',v.team===M.me.team);
+    feed('<span class="'+col(k)+'">'+esc(k?k.name:'')+'</span> <span class="w">'+esc(wname)+'</span> '+(tk?'<span class="h">팀킬</span> ':'')+(d.h?'<span class="h">HEAD</span> ':'')+'<span class="'+col(v)+'">'+esc(v.name)+'</span>',v.team===M.me.team);
   }
   if(k&&k.team!==v.team){const lastOne=!M.mode.tdm&&!M.mode.range&&!M.ents.some(e=>e.team===v.team&&e.alive&&e.kind!=='dummy'&&e!==v);
     if(!lastOne)killFx(k.skin&&d.w&&d.w!=='rail'&&skinLvOf(k)>=2?k.skin:'default',v);}
-  if(k===M.me&&v!==M.me){tone(420,.15,.12,'triangle',180);M.roundKillsMe++;if(d.w&&d.w!=='rail')M.myKills[d.w]=(M.myKills[d.w]||0)+1;if(d.h)acc._hs=(acc._hs||0)+1;}
+  if(tk&&k===M.me){tone(150,.35,.12,'sawtooth',70);toast(v.name+' · 우리 팀을 맞혔어요 (팀킬)');}
+  if(tk&&v===M.me)toast(k.name+'의 포탄에 맞았어요 (팀킬)');
+  if(k===M.me&&v!==M.me&&!tk){tone(420,.15,.12,'triangle',180);M.roundKillsMe++;if(d.w&&d.w!=='rail')M.myKills[d.w]=(M.myKills[d.w]||0)+1;if(d.h)acc._hs=(acc._hs||0)+1;}
   if(v===M.me&&!M.mode.tdm&&!M.mode.range){M.specT=1;pickSpec(0);}
   if(M.mode.tdm&&k&&k.team!==v.team)M.tdmKills[k.team]++;
   if(owned(v)&&M.mode.tdm)v.respawnT=M.now+3;
