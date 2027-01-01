@@ -46,6 +46,11 @@ const THEME={
     W:['plaster',0xf6eee2,2.6],W2:['stone',0xd8cbb6,2.6],WOOD:['planks',0xc98a58,1.4],METAL:['rust',0xa8603e,2,{metal:.3,rough:.6}],BOUND:['darkrock',0x9a8676,4],
     cap:['wood',0x5e3520,1.2],skirt:['stone',0x7d7266,2],trim:0xd2402a,frame:['wood',0x4a2a18,1],panel:['wood',0x7a4428,1.6],
     lights:[[-32,3.6,-10.2,0xffa050],[32,3.6,-10.2,0xffa050],[0,3.6,-14,0xffa050],[0,4.4,-3,0xff9a50]],outside:'hills',maple:true},
+  bunker:{sky:['#0b0f14','#151c23','#232d36','#2f3b46'],fog:0x1d262e,fogN:30,fogF:150,hemi:[0xd4e4f2,0x474d54],hemiI:.95,sun:0xf4f9ff,sunI:1.5,sunPos:[9,60,13],exp:1.08,
+    floor:['floor',0x7c858e,4,{rough:.45}],slab:['concrete',0x8c949c,3],
+    W:['concrete',0xaab2ba,3],W2:['bluemetal',0x7c8a96,2,{metal:.45,rough:.5}],WOOD:['planks',0x6a7553,1.4],METAL:['corrugated',0x6f7f8c,2,{metal:.4,rough:.5}],BOUND:['concrete',0x8a929a,3],
+    cap:['concrete',0x5c646c,2],skirt:['concrete',0x40474e,2],trim:0xffb020,frame:['wood',0x2f343a,1],panel:['bluemetal',0x66747f,1.6,{metal:.5,rough:.45}],
+    lights:[[-34,3.2,-20.4,0x58c8ff],[34,3.6,-19.6,0xff8a3a]],outside:'none',bunker:true},
   range:{sky:['#1a2633','#3a5064','#8aa1b3','#c9d6df'],fog:0xa7b6c2,fogN:55,fogF:160,hemi:[0xe8f0f8,0x5a646c],hemiI:.8,sun:0xffffff,sunI:2,sunPos:[20,40,15],exp:1,
     floor:['floor',0xc9ccd0,4],slab:['concrete',0xd6d8db,3],
     W:['concrete',0xc0c6cc,3],W2:['concrete',0xa9b0b7,3],WOOD:['planks',0xc7a57c,1.4],METAL:['bluemetal',0x9fb2c2,1.6,{metal:.5,rough:.45}],BOUND:['concrete',0xb5bcc3,3],
@@ -91,7 +96,8 @@ function makeEnv(T){
     const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,T.sky[0]);gr.addColorStop(.3,T.sky[1]);gr.addColorStop(.48,T.sky[3]);gr.addColorStop(.52,'#'+new THREE.Color(T.hemi[1]).getHexString());gr.addColorStop(1,'#'+new THREE.Color(T.hemi[1]).multiplyScalar(.6).getHexString());
     g.fillStyle=gr;g.fillRect(0,0,256,128);
     // a bright sun blob gives metals a highlight
-    g.fillStyle='rgba(255,250,235,.9)';g.beginPath();g.arc(64,26,9,0,7);g.fill();
+    if(T.bunker&&typeof BUNKER!=='undefined')BUNKER.env(g);else{
+    g.fillStyle='rgba(255,250,235,.9)';g.beginPath();g.arc(64,26,9,0,7);g.fill();}
     const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;t.encoding=THREE.sRGBEncoding;
     if(envRT)envRT.dispose();envRT=pmrem.fromEquirectangular(t);t.dispose();
     scene.environment=envRT.texture;if(typeof vmScene!=='undefined')vmScene.environment=envRT.texture;
@@ -110,8 +116,8 @@ function buildMapVisual(id,force){
   renderer.toneMappingExposure=T.exp||1;
   if(!gfxLow)makeEnv(T);else{scene.environment=null;if(typeof vmScene!=='undefined')vmScene.environment=null;}
   if(typeof vmHemi!=='undefined'){vmHemi.color.setHex(T.hemi[0]);vmHemi.groundColor.setHex(T.hemi[1]);vmHemi.intensity=T.hemiI+.35;vmSun.color.setHex(T.sun);vmSun.intensity=Math.min(1.6,T.sunI*.6);}
-  const tmp=!!T.maple&&typeof TEMPLE!=='undefined'; // the temple has its own builder; pictures only, the walls stay where the map data puts them
-  if(tmp)TEMPLE.build(T,MD,R);
+  const bnk=!!T.bunker&&typeof BUNKER!=='undefined',tmp=bnk||!!T.maple&&typeof TEMPLE!=='undefined'; // the temple and the bunker have their own builders; pictures only, the walls stay where the map data puts them
+  if(tmp)(bnk?BUNKER:TEMPLE).build(T,MD,R);
   const mats={};const M=(key,def)=>{if(mats[key])return mats[key];const d=def||T[key];mats[key]=surf(d[0],d[1],d[3]);mats[key].userData.tile=d[2];return mats[key];};
   const builders={};const GB=k=>builders[k]||(builders[k]=new GeoBuilder());
   const tile=k=>(T[k]&&T[k][2])||2;
@@ -247,12 +253,12 @@ function buildOutside(T,R){
 }
 /* ---------- map gimmicks: teleporters, breakable walls, buttons and the doors they shut ---------- */
 function buildGimVisual(MD,T,R){
-  const G=MD.gim;const U=mapGroup.userData.gim={brk:[],door:[],btn:[],tp:[]};
+  const G=MD.gim;const U=mapGroup.userData.gim={brk:[],door:[],btn:[],tp:[]},bnk=!!T.bunker&&typeof BUNKER!=='undefined';
   if(T.maple&&typeof TEMPLE==='undefined')buildMaple(T,R);
   if(!G)return;
   // breakable walls: cracked plaster panels with timber bracing (they show cracks as they take damage)
-  for(const b of BOXES){if(b.brk==null)continue;const g=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d),surf('rubble',0xe8d2b8,{rough:.95}));m.position.y=b.h/2;m.castShadow=m.receiveShadow=true;g.add(m);
-    const wood=surf('wood',0x5a3420);const sx=b.w>b.d;[[-.35],[.35]].forEach(([o])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(sx?.18:b.w+.06,b.h,sx?b.d+.06:.18),wood);p.position.set(sx?o*b.w:0,b.h/2,sx?0:o*b.d);g.add(p);});
+  for(const b of BOXES){if(b.brk==null)continue;const g=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d),bnk?BUNKER.brkMat():surf('rubble',0xe8d2b8,{rough:.95}));m.position.y=b.h/2;m.castShadow=m.receiveShadow=true;g.add(m);
+    const wood=bnk?surf('rust',0x59636c,{metal:.5,rough:.5}):surf('wood',0x5a3420);const sx=b.w>b.d;[[-.35],[.35]].forEach(([o])=>{const p=new THREE.Mesh(new THREE.BoxGeometry(sx?.18:b.w+.06,b.h,sx?b.d+.06:.18),wood);p.position.set(sx?o*b.w:0,b.h/2,sx?0:o*b.d);g.add(p);});
     const x=new THREE.Mesh(new THREE.BoxGeometry(sx?b.w*1.05:b.w+.08,.16,sx?b.d+.08:b.d*1.05),wood);x.position.y=b.h*.5;x.rotation[sx?'z':'x']=.55;g.add(x);
     const cv=document.createElement('canvas');cv.width=cv.height=128;const ct=new THREE.CanvasTexture(cv);const cm=new THREE.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3});
     const crk=new THREE.Mesh(new THREE.BoxGeometry(b.w+.02,b.h+.02,b.d+.02),cm);crk.position.y=b.h/2;g.add(crk);
@@ -260,10 +266,10 @@ function buildGimVisual(MD,T,R){
     g.position.set(b.cx,0,b.cz);mapGroup.add(g);U.brk.push({b,g,cv,ct,sg,last:-1});}
   // doors: lacquered iron gates that drop down from the lintel
   for(const b of BOXES){if(b.door==null)continue;const g=new THREE.Group();const gate=new THREE.Group();
-    const tmp=T.maple&&typeof TEMPLE!=='undefined';const p=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d*.6),tmp?TEMPLE.gateMat():surf('rust',0x8a3a24,{metal:.45,rough:.5}));p.position.y=-b.h/2;gate.add(p);
+    const tmp=bnk||T.maple&&typeof TEMPLE!=='undefined';if(bnk)gate.add(BUNKER.gate(b));else{const p=new THREE.Mesh(new THREE.BoxGeometry(b.w,b.h,b.d*.6),tmp?TEMPLE.gateMat():surf('rust',0x8a3a24,{metal:.45,rough:.5}));p.position.y=-b.h/2;gate.add(p);}
     const sx=b.w>b.d,n=Math.max(2,Math.round((sx?b.w:b.d)/.8));if(!tmp)for(let i=0;i<n;i++){const r=new THREE.Mesh(new THREE.BoxGeometry(sx?.08:b.w+.04,b.h,sx?b.d*.8:.08),surf(null,0x2a1a12,{metal:.6,rough:.4}));const t=(i+.5)/n-.5;r.position.set(sx?t*b.w:0,-b.h/2,sx?0:t*b.d);gate.add(r);}
     gate.position.y=b.h;g.add(gate);
-    const lin=new THREE.Mesh(new THREE.BoxGeometry(sx?b.w+.4:b.w+.3,.5,sx?b.d+.3:b.d+.4),surf('wood',0x5e2a18));lin.position.y=b.h+.25;g.add(lin);
+    const lin=new THREE.Mesh(new THREE.BoxGeometry(sx?b.w+.4:b.w+.3,.5,sx?b.d+.3:b.d+.4),bnk?BUNKER.M.steel:surf('wood',0x5e2a18));lin.position.y=b.h+.25;if(!bnk)g.add(lin);
     const lamp=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),new THREE.MeshBasicMaterial({color:0x50ff80}));lamp.position.set(0,b.h+.6,0);g.add(lamp);
     g.position.set(b.cx,0,b.cz);mapGroup.add(g);U.door.push({b,g,gate,lamp,clip:null});}
   // buttons on the walls (shoot them)
@@ -330,7 +336,7 @@ function applyShadowSettings(){
   renderer.shadowMap.enabled=q!=='low';
   sun.castShadow=q!=='low';
   const sc=sun.shadow.camera;sc.left=-MW-4;sc.right=MW+4;sc.top=MDp+4;sc.bottom=-MDp-4;sc.near=1;sc.far=180;
-  if(visMapId==='maple'){const d=sun.position.clone().normalize(),r=new THREE.Vector3(0,1,0).cross(d).normalize(),u=d.clone().cross(r);sun.position.copy(d).multiplyScalar(110);let a=0,b=-1e9,c=1e9;for(const x of[-1,1])for(const z of[-1,1])for(const y of[0,9]){const p=new THREE.Vector3(x*(MW+1),y,z*(MDp+1));a=Math.max(a,Math.abs(p.dot(r)));b=Math.max(b,p.dot(u));c=Math.min(c,p.dot(u));}sc.left=-a;sc.right=a;sc.top=b;sc.bottom=c;sc.near=20;sc.far=230;}
+  if(visMapId==='maple'||visMapId==='bunker'){const d=sun.position.clone().normalize(),r=new THREE.Vector3(0,1,0).cross(d).normalize(),u=d.clone().cross(r);sun.position.copy(d).multiplyScalar(110);let a=0,b=-1e9,c=1e9;for(const x of[-1,1])for(const z of[-1,1])for(const y of[0,9]){const p=new THREE.Vector3(x*(MW+1),y,z*(MDp+1));a=Math.max(a,Math.abs(p.dot(r)));b=Math.max(b,p.dot(u));c=Math.min(c,p.dot(u));}sc.left=-a;sc.right=a;sc.top=b;sc.bottom=c;sc.near=20;sc.far=230;}
   sc.updateProjectionMatrix();
   sun.shadow.mapSize.set(q==='high'?2048:1536,q==='high'?2048:1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}
