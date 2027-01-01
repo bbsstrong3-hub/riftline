@@ -11,7 +11,7 @@ F.Actor=function(ag,o){o=o||{};const g=makeChar(ag,{}),c=g.userData.c;const kill
   const A={g,c,B:c.bones,ag,k:o.scale||1,rest:{},o};g.scale.setScalar(A.k);for(const n in c.bones)if(c.restLocal[n])c.bones[n].quaternion.copy(c.restLocal[n]);c.restPos={};for(const n in c.bones)c.restPos[n]=c.bones[n].position.clone();g.updateMatrixWorld(true);
   for(const n in c.bones){const b=c.bones[n];A.rest[n]={p:b.getWorldPosition(v3()).divideScalar(A.k),q:b.getWorldQuaternion(q4())};}
   if(o.gun)setCharGun(g,o.gun,o.skin||'default',4);if(c.gun)c.gun.traverse(x=>{if(x.isMesh){x.castShadow=x.receiveShadow=true;}});
-  g.visible=false;F.S.add(g);Object.assign(A,P);return A;};
+  g.visible=false;F.S.add(g);Object.assign(A,P);A.Rq=q4();return A;};
 const P={
   root(p,yaw,tilt){const g=this.g;g.position.set(p[0],p[1],p[2]);g.quaternion.setFromAxisAngle(Y,(yaw||0)*D);if(tilt)g.quaternion.multiply(eq(tilt));g.updateMatrixWorld(true);this.Rq=g.quaternion.clone();return this;},
   restAll(){const c=this.c;for(const n in c.restLocal){const b=c.bones[n];b.quaternion.copy(c.restLocal[n]);b.position.copy(c.restPos[n]);}c.hyb=0;return this;},

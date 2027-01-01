@@ -4,7 +4,7 @@
 const KF=(f,d)=>Array.from({length:Math.ceil(d*12)+3},(_,i)=>[i/12,f(i/12)]),col=h=>new T3.Color(h).convertSRGBToLinear();
 const after=(id,prev)=>{const i=F.SC.findIndex(c=>c.id===id),c=F.SC.splice(i,1)[0],j=F.SC.findIndex(q=>q.id===prev);F.SC.splice(j<0?F.SC.length:j+1,0,c);};
 /* 사원에도 로봇 군단, 크기 바꾼 배우 되돌리기 */
-if(!F._p8){F._p8=1;const rs=F.resetSet;F.resetSet=()=>{rs&&rs();if(F.SET==='T'&&!F.army&&A.mec&&F.cs&&F.cs.C.o.army){F.army=[];for(let i=0;i<7;i++){const a=F.Actor('mecop',{scale:1.42});F.hp.damage(a,5.2,2.3);F.army.push(a);}const a0=F.all;F.all=()=>a0().concat(F.army);}
+if(!F._p8){F._p8=1;const rs=F.resetSet;F.resetSet=()=>{rs&&rs();if(F.SET==='T'&&!F.army&&A.mec){F.army=[];for(let i=0;i<7;i++){const a=F.Actor('mecop',{scale:1.42});F.hp.damage(a,5.2,2.3);F.army.push(a);}const a0=F.all;F.all=()=>a0().concat(F.army);}
   (F.civ||[]).concat(A.k1||[]).forEach(a=>{if(a._z){a.g.scale.setScalar(a._z);a._z=0;}});};}
 const SZ=(a,k)=>{if(!a)return;if(!a._z)a._z=a.g.scale.x;a.g.scale.setScalar(a._z*k);};
 const KID=F.kid={f:()=>SZ(F.civ&&F.civ[1],.68)};
