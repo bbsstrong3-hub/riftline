@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIFTLINE 더 무비 받기</title>
+<style>
+:root{--bg:#08070d;--ink:#f3f0fa;--dim:#a59fb8;--line:#2b2640;--v:#9b5cff;--ok:#5ee0a0;--bad:#ff7a6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:0 20px 56px}
+.top{display:block;width:100%;height:auto;aspect-ratio:1440/612;border-radius:0 0 14px 14px}
+h1{font-size:26px;line-height:1.3;margin:26px 0 4px;text-wrap:balance}
+.sub{color:var(--dim);margin:0 0 22px}
+.btns{display:grid;gap:12px}
+button.dl{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:18px 20px;border-radius:12px;background:var(--v);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
+button.dl small{font-weight:500;font-size:15px;opacity:.9;white-space:nowrap}
+button.dl.two{background:#1b1729;box-shadow:inset 0 0 0 1px var(--line)}
+button.dl:hover{filter:brightness(1.1)}
+button.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button.dl:disabled{opacity:.45;cursor:default;filter:none}
+#st{margin-top:22px;padding:18px 20px;border:1px solid var(--line);border-radius:12px}
+#st[hidden]{display:none}
+.bar{height:12px;border-radius:6px;background:#1b1729;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--v);border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;color:var(--dim);font-size:15px}
+#msg{font-weight:700}
+#st.ok #msg{color:var(--ok)}#st.ok .bar i{background:var(--ok)}
+#st.bad #msg{color:var(--bad)}
+ol{margin:26px 0 0;padding-left:22px;color:var(--dim)}
+ol b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<img class="top" src="title.jpg" alt="RIFTLINE 더 무비 제목 화면">
+<h1>영화 전체, 한 파일</h1>
+<p class="sub">55분 41초 · 1920×816 · mp4</p>
+<div class="btns">
+<button class="dl" data-v="voice"><span>대사 있음 받기</span><small>3.05 GB</small></button>
+<button class="dl two" data-v="novoice"><span>대사 없음 받기 (자막은 나옴)</span><small>3.05 GB</small></button>
+</div>
+<section id="st" hidden aria-live="polite">
+<div id="msg"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="row"><span id="l"></span><span id="r"></span></div>
+</section>
+<ol>
+<li>컴퓨터에서 <b>크롬</b>이나 <b>엣지</b>로 열어.</li>
+<li>받기를 누르면 저장할 곳을 물어봐. <b>바탕화면</b>을 고르고 저장을 눌러.</li>
+<li>100%가 되고 <b>다 받았어</b>가 나올 때까지 이 창을 닫지 마.</li>
+</ol>
+</main>
+<script>
+(function(){
+'use strict';
+var BASE='https://raw.githubusercontent.com/bbsstrong3-hub/riftline/090c574e17e23a5120e97e050d85023abef22f6d/',B=94371840,VIDEO=2965571240,HEAD=48;
+var F={voice:{name:'RIFTLINE_더무비_대사있음.mp4',head:'00000020667479706d703432000002006d70343269736f32617663316d7034310000000866726565b5a95fdb6d646174',tail:'a0',ts:83159365},novoice:{name:'RIFTLINE_더무비_대사없음.mp4',head:'00000020667479706d703432000002006d70343269736f32617663316d7034310000000866726565b5a39ef56d646174',tail:'a1',ts:82782315}};
+var $=function(i){return document.getElementById(i);},st=$('st'),busy=false;
+function show(m,k){st.hidden=false;st.className=k||'';$('msg').textContent=m;}
+function hex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a;}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function gb(n){return (n/1e9).toFixed(2)+' GB';}
+function left(s){if(!isFinite(s))return '';s=Math.round(s);return s>=60?'약 '+Math.ceil(s/60)+'분 남음':'약 '+Math.max(1,s)+'초 남음';}
+async function get(k){
+  if(busy)return;var v=F[k],h;
+  if(!window.showSaveFilePicker){show('이 브라우저에서는 안 받아져. 컴퓨터에서 크롬이나 엣지로 열어 줘.','bad');$('l').textContent='';$('r').textContent='';return;}
+  try{h=await window.showSaveFilePicker({suggestedName:v.name,startIn:'desktop',types:[{description:'동영상',accept:{'video/mp4':['.mp4']}}]});}catch(e){if(e&&e.name==='AbortError')return;show('저장 창을 못 열었어. 다시 눌러 줘.','bad');return;}
+  busy=true;document.querySelectorAll('button.dl').forEach(function(b){b.disabled=true;});
+  var size=HEAD+VIDEO+v.ts,jobs=[],done=0,dead=null,hist=[],w=null,tick;
+  for(var i=0;i*B<VIDEO;i++)jobs.push({u:'v'+String(i).padStart(2,'0'),p:HEAD+i*B,n:Math.min(B,VIDEO-i*B)});
+  jobs.push({u:v.tail,p:HEAD+VIDEO,n:v.ts});
+  function paint(){var t=performance.now();hist.push([t,done]);while(hist.length>2&&t-hist[0][0]>12000)hist.shift();var a=hist[0],sp=t>a[0]?(done-a[1])/(t-a[0])*1000:0,q=done/size;$('bar').style.width=(q*100).toFixed(2)+'%';$('l').textContent=Math.floor(q*100)+'% · '+gb(done)+' / '+gb(size);$('r').textContent=sp>1e4?(sp/1e6).toFixed(1)+' MB/s · '+left((size-done)/sp):'';document.title=Math.floor(q*100)+'% 받는 중';}
+  async function one(j){
+    for(var tr=0;;tr++){
+      var got=0,buf=[],bn=0;
+      try{
+        var c=new AbortController(),last=Date.now(),wd=setInterval(function(){if(Date.now()-last>30000)c.abort();},3000);
+        try{
+          var r=await fetch(BASE+j.u,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('응답 '+r.status);
+          var rd=r.body.getReader();
+          for(;;){var x=await rd.read();last=Date.now();if(x.value){buf.push(x.value);bn+=x.value.length;}
+            if(bn>=4194304||(x.done&&bn)){var bl=new Blob(buf);await w.write({type:'write',position:j.p+got,data:bl});got+=bn;done+=bn;buf=[];bn=0;last=Date.now();}
+            if(x.done)break;if(dead)throw dead;}
+        }finally{clearInterval(wd);}
+        if(got!==j.n)throw new Error('덜 받아짐');return;
+      }catch(e){done-=got;if(dead)throw dead;if(e&&(e.name==='QuotaExceededError'||e.name==='NotAllowedError'||e.name==='InvalidStateError'))throw e;if(tr>=9)throw e;show('인터넷이 잠깐 끊겨서 다시 받는 중이야');await wait(1500*(tr+1));show('받는 중이야. 이 창을 닫지 마.');}
+    }
+  }
+  function guard(e){e.preventDefault();e.returnValue='';}
+  window.addEventListener('beforeunload',guard);
+  try{
+    show('받는 중이야. 이 창을 닫지 마.');w=await h.createWritable();await w.truncate(size);await w.write({type:'write',position:0,data:hex(v.head)});done=HEAD;paint();tick=setInterval(paint,500);
+    var nx=0;async function worker(){while(nx<jobs.length&&!dead){var j=jobs[nx++];try{await one(j);}catch(e){dead=dead||e;throw e;}}}
+    await Promise.all([worker(),worker(),worker(),worker()]);
+    clearInterval(tick);paint();$('r').textContent='';show('저장 마무리 중이야. 조금만 기다려.');await w.close();
+    show('다 받았어! '+v.name,'ok');document.title='다 받았어';window.__done=k;
+  }catch(e){
+    clearInterval(tick);try{await w.abort();}catch(_){}
+    show(e&&e.name==='QuotaExceededError'?'저장할 공간이 모자라. 4GB 넘게 비우고 다시 눌러 줘.':'받다가 멈췄어. 인터넷을 확인하고 다시 눌러 줘.','bad');document.title='RIFTLINE 더 무비 받기';window.__err=String(e);
+  }finally{window.removeEventListener('beforeunload',guard);busy=false;document.querySelectorAll('button.dl').forEach(function(b){b.disabled=false;});}
+}
+document.querySelectorAll('button.dl').forEach(function(b){b.addEventListener('click',function(){get(b.dataset.v);});});
+})();
+</script>
+</body>
+</html>
